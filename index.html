@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fond C, Madras du lagon | O'Local, traiteur événementiel réunionnais dans le Var</title>
+<meta name="claude:search" content="Site vitrine d'O'Local, traiteur événementiel réunionnais et cuisine du monde dans le Var. L'accueil est une descente en 3D au-dessus de l'île de La Réunion, jusqu'au Piton de la Fournaise en éruption. On y voit ensuite les films des événements servis (fêtes de village, festivals, soirées privées), une carte des communes, puis on compose sa demande de devis.">
+<meta name="description" content="O'Local, traiteur événementiel à La Crau. Cuisine réunionnaise et cuisine du monde pour mariages, anniversaires, clubs, entreprises, fêtes de village et festivals dans le Var.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="img/mascotte.webp">
+<link rel="preload" as="image" href="img/mascotte.webp" fetchpriority="low">
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+/* abysse, ocean, hauts, lagon, ecume, braise : les matieres de la descente */
+:root{color-scheme:light;--abysse:#0e1d16;--ocean:#183124;--hauts:#2a4a34;--lagon:#8ed6cb;--ecume:#f5f0e6;--embrun:#e6dcc6;--brume:#c2c4b2;--braise:#ff6b3d;--encre:#121510;
+--pad:clamp(20px,5vw,72px);--lambrequin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 56'%3E%3Cpath fill-rule='evenodd' d='M0 0H80V14C74 14 71 18 71 23C71 30 64 33 58 32C56 41 48 44 46 48L40 56L34 48C32 44 24 41 22 32C16 33 9 30 9 23C9 18 6 14 0 14ZM40 13C36 18 33 21 33 25A7 7 0 0 0 47 25C47 21 44 18 40 13ZM20 16A4.500 4.500 0 1 0 20.010 16ZM60 16A4.500 4.500 0 1 0 60.010 16ZM40 37A3 3 0 1 0 40.010 37Z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--abysse);color:var(--encre);font:400 17px/1.55 Bricolage,system-ui,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.titre{font-family:Bricolage,system-ui,sans-serif;font-weight:800;font-stretch:76%;line-height:.96;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,92px)}p{margin:0;text-wrap:pretty}img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:46px;padding:10px 20px;border:1px solid var(--ecume);border-radius:3px;background:var(--ecume);color:var(--encre);font:600 15.5px/1.2 Bricolage,sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--lagon);border-color:var(--lagon)}.btn.noir{background:var(--encre);color:var(--ecume)}.btn.noir:hover{background:var(--ocean)}
+.btn.creux{background:none;border-color:rgba(245,240,230,.45);color:inherit}.btn.creux:hover{background:var(--ecume);color:var(--encre)}
+:focus-visible{outline:3px solid var(--ocean);outline-offset:3px}
+.nuit :focus-visible,.scene :focus-visible,footer :focus-visible{outline-color:var(--lagon)}
+/* frise de case creole, decoupee dans la tole */
+.frise{position:relative;z-index:2}.frise::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:clamp(26px,3vw,40px);background:inherit;-webkit-mask:var(--lambrequin) 50% 0/auto 100% repeat-x;mask:var(--lambrequin) 50% 0/auto 100% repeat-x;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.descente{position:relative;z-index:1;height:720vh;background:var(--abysse)}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;background:#1d5f8d url(img/depart.webp) center/cover}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-aspect-ratio:17/20){.scene{background-image:url(img/depart-m.webp)}}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,18,.4),transparent 20%,transparent 84%,rgba(8,22,14,.4));pointer-events:none}
+.scene::before{content:"";position:absolute;inset:0;z-index:1;opacity:var(--v,1);background:radial-gradient(95% 95% at 0 100%,rgba(8,22,14,.74),rgba(8,22,14,.3) 45%,transparent 70%);pointer-events:none}
+.haut{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(14px,3vw,36px);padding:18px var(--pad)}
+.haut .titre{font-size:32px;text-decoration:none;margin-right:auto}
+.haut nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px)}.haut nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 0;text-shadow:0 1px 12px rgba(6,22,14,.55)}.haut nav a:hover{color:var(--lagon)}
+.haut nav a.k{padding:10px 20px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);text-shadow:none}.haut nav a.k:hover{background:#fff;color:var(--encre)}
+.etape{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(88px,13vh,130px);opacity:0;visibility:hidden}
+.etape.on{visibility:visible}
+.etape .titre{font-size:clamp(50px,7.6vw,118px);line-height:.92;max-width:11ch;text-shadow:0 2px 30px rgba(6,22,14,.35)}
+.etape p{font-size:clamp(17px,1.5vw,21px);max-width:36ch;margin-top:18px;font-weight:500;text-shadow:0 1px 14px rgba(6,22,14,.6)}
+.etape .btn{margin-top:24px}
+.etape.mid .titre{font-size:clamp(42px,6.4vw,100px);max-width:12ch}
+.etape.fin .titre{font-size:clamp(44px,6.800vw,104px);max-width:9ch}
+.alti{position:absolute;z-index:3;right:var(--pad);bottom:26px;text-align:right;font-weight:600;font-size:15px;line-height:1.3;text-shadow:0 1px 10px rgba(6,22,14,.7)}
+.alti b{display:block;font:800 clamp(26px,2.600vw,38px)/1.1 Bricolage,sans-serif;font-stretch:76%;font-variant-numeric:tabular-nums}
+.indice{position:absolute;z-index:3;left:var(--pad);bottom:30px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:12px;text-shadow:0 1px 10px rgba(6,22,14,.7);transition:opacity .4s}
+.indice i{width:2px;height:34px;background:linear-gradient(#fff 40%,transparent 0) 0 0/100% 220%;animation:goutte 1.8s infinite}
+@keyframes goutte{from{background-position:0 100%}to{background-position:0 -20%}}
+@media(max-width:820px){.haut nav a:not(.k){display:none}}
+@media(max-width:700px){.etape{bottom:112px}.etape.fin{bottom:auto;top:88px}.etape.fin .titre{max-width:none}.etape.fin .btn{margin-top:16px}.indice{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.descente{height:auto}.indice,.etape.mid,.etape.fin,.alti{display:none}}
+</style>
+<section class="descente" id="accueil">
+  <div class="scene">
+    <canvas id="toile" role="img" aria-label="Descente en 3D : l'île de La Réunion vue du ciel, les nuages, puis le Piton de la Fournaise qui entre en éruption, fontaine de lave au sommet et coulées sur ses flancs."></canvas>
+    <header class="haut">
+      <a class="titre" href="#accueil">O'Local</a>
+      <nav aria-label="Menu"><a href="#evenements">Événements</a><a href="#carte">La carte</a><a href="#pour-qui">Pour qui</a><a href="#table">Les plats</a><a class="k" href="#devis">Demander un devis</a></nav>
+    </header>
+    <div class="etape on" style="opacity:1" data-de="-1" data-a=".24">
+      <h1 class="titre">La Réunion débarque dans le Var</h1>
+      <p>O'Local, traiteur événementiel. Cuisine réunionnaise et cuisine du monde, servies là où vous faites la fête.</p>
+    </div>
+    <div class="etape mid" data-de=".40" data-a=".66">
+      <div class="titre">Le Piton de la Fournaise se réveille</div>
+      <p>Le volcan de La Réunion. C'est de cette île que vient notre cuisine.</p>
+    </div>
+    <div class="etape fin" data-de=".86" data-a="2">
+      <div class="titre">Ce feu-là, on l'amène chez vous</div>
+      <a class="btn" href="#devis">Demander un devis</a>
+    </div>
+    <div class="indice"><i></i>Faites défiler pour descendre</div>
+    <div class="alti" aria-hidden="true">Altitude<b id="alti">47 000 m</b></div>
+  </div>
+</section>
+
+<style>
+.nuit{background:transparent;color:var(--ecume);position:relative;z-index:1}
+#decor{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0e1d16;opacity:0;transition:opacity .8s;pointer-events:none}
+#decor.on{opacity:1}
+#decor .v{position:absolute;inset:-6%;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.4s ease;transform:translate3d(var(--dx,0px),var(--dy,0px),0) scale(var(--z,1.06));will-change:transform,opacity}
+#decor .v.on{opacity:1}
+#decor .ciel{position:absolute;left:-10%;right:-10%;top:-10%;height:70%;background:url(img/nuages.webp) 0 0/1600px 800px repeat-x;opacity:.55;animation:vent 140s linear infinite;mix-blend-mode:screen}
+@keyframes vent{to{background-position:1600px 0}}
+#decor .voile{position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 45%,rgba(6,24,30,.12),rgba(5,20,24,.5) 80%),linear-gradient(180deg,rgba(5,20,24,.4),rgba(5,20,24,.08) 35%,rgba(5,20,24,.12) 65%,rgba(5,20,24,.5))}
+#decor .soleil{position:absolute;inset:0;background:radial-gradient(60% 50% at 88% 6%,rgba(255,196,120,.32),transparent 70%);mix-blend-mode:screen}
+.nuit h2,.nuit h3,.nuit p,.nuit .intro,.nuit .legende,.tournee{text-shadow:0 1px 3px rgba(3,12,10,.7),0 2px 22px rgba(3,12,10,.6)}
+.tournee{background:rgba(8,24,26,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:6px;padding:6px 18px!important}
+@media(max-width:1020px){.tournee{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 var(--pad) 6px!important}}
+.verre{background:rgba(10,26,18,.52);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(245,240,230,.14);border-radius:6px}
+.cadre{max-width:1500px;margin:auto;padding-left:var(--pad);padding-right:var(--pad)}
+.arrivee .cadre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,90px);align-items:end;padding-top:clamp(84px,11vw,170px);padding-bottom:clamp(56px,7vw,110px)}
+.arrivee h2{font-size:clamp(44px,7.4vw,124px);line-height:.9}
+.arrivee p{font-size:clamp(18px,1.5vw,21px);color:var(--brume);max-width:40ch}
+.arrivee p b{color:var(--ecume);font-weight:600}
+.arrivee .liens{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(max-width:900px){.arrivee .cadre{grid-template-columns:1fr}}
+</style>
+<div id="decor" aria-hidden="true"><div class="croute"></div><div class="froid"><div class="croute"></div></div></div><canvas id="lave" aria-hidden="true"></canvas><div id="dalles" aria-hidden="true"></div>
+<section class="arrivee nuit" id="maison" data-decor="0">
+  <div class="cadre">
+    <h2>On cuisine là où la fête a lieu</h2>
+    <div>
+      <p><b>Mariage, anniversaire, soirée de club, fête de village, festival.</b> O'Local arrive avec ses marmites, son stand et son équipe, et sert vos invités sur place. Depuis La Crau, dans tout le Var.</p>
+      <div class="liens"><a class="btn" href="#devis">Demander un devis</a><a class="btn creux" href="tel:+33645635062">06 45 63 50 62</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.evt{padding-bottom:clamp(70px,9vw,140px)}
+.evt .tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;padding-top:clamp(30px,4vw,60px);padding-bottom:clamp(22px,2.6vw,36px);border-top:1px solid rgba(194,196,178,.22)}
+.evt .tete p{max-width:38ch;color:var(--brume)}
+.salle{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,27vw,400px);gap:clamp(20px,2.6vw,40px);align-items:stretch}
+.projo{position:relative;display:grid}.ecran{position:relative;display:grid;overflow:hidden;border-radius:5px;background:#0a1710}
+.ecran::before{content:"";width:100%;aspect-ratio:16/9}
+.ecran video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.ecran video.on{opacity:1}
+.ecran::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,rgba(6,16,10,.86),rgba(6,16,10,.38) 45%,transparent);pointer-events:none}
+.cartel{position:absolute;z-index:1;left:clamp(16px,2.4vw,36px);right:92px;bottom:clamp(16px,2.2vw,32px)}
+.cartel h3{font-size:clamp(30px,4.2vw,66px)}
+.cartel p{margin-top:8px;max-width:46ch;font-size:clamp(15px,1.2vw,18px);color:#ece6d8}
+.cartel .ou{display:block;margin-top:12px;font-weight:600;color:var(--lagon);font-size:15px}
+#pause{position:absolute;z-index:1;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(6,16,10,.45);cursor:pointer;display:grid;place-items:center;transition:background .2s}
+#pause:hover{background:var(--ecume);color:var(--encre)}
+#pause svg{width:18px;height:18px;fill:currentColor}#pause .lire,#pause.arret .stop{display:none}#pause.arret .lire{display:block}
+.tournee{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tournee li{flex:1 1 auto;display:flex;border-bottom:1px solid rgba(194,196,178,.22)}
+.tournee li:first-child{border-top:1px solid rgba(194,196,178,.22)}
+.tournee button{position:relative;flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 16px;min-height:56px;padding:8px 2px 8px 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--brume);transition:color .2s,padding .25s}
+.tournee .n{font-weight:600;font-size:17px;line-height:1.2;color:inherit}
+.tournee .q{grid-column:2;grid-row:1/3;font-size:14.5px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tournee .o{font-size:14.5px;line-height:1.2;opacity:.82}
+.tournee button:hover{color:var(--ecume)}
+.tournee button[aria-pressed=true]{color:var(--ecume);padding-left:16px}
+.tournee button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--braise);transform:scaleY(0);transition:transform .25s}
+.tournee button[aria-pressed=true]::before{transform:none}
+.tournee .barre{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lagon);transform-origin:0 50%;transform:scaleX(var(--p,0));opacity:0}
+.tournee button[aria-pressed=true] .barre{opacity:1}
+.tournee .aff{display:none}
+@media(max-width:1020px){
+.salle{grid-template-columns:1fr;gap:18px}
+.tournee{flex-direction:row;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scroll-padding:0 var(--pad)}
+.tournee::-webkit-scrollbar{display:none}
+.tournee li,.tournee li:first-child{flex:0 0 clamp(150px,30vw,220px);border:0;scroll-snap-align:start}
+.tournee button,.tournee button[aria-pressed=true]{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0 0 8px;min-height:0;color:var(--brume)}
+.tournee .aff{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;margin-bottom:10px;opacity:.62;transition:opacity .25s,outline-color .25s;outline:2px solid transparent;outline-offset:-2px}
+.tournee button[aria-pressed=true] .aff{opacity:1;outline-color:var(--ecume)}
+.tournee button[aria-pressed=true]{color:var(--ecume)}
+.tournee .aff{order:-1}.tournee .o{order:1}
+.tournee .n{font-size:15.5px}.tournee .q{order:2;font-size:13.5px;text-align:left;margin-top:2px}.tournee .o{font-size:13.5px}
+.tournee button::before{display:none}
+
+}
+@media(max-width:620px){
+.ecran{margin:0 calc(var(--pad)*-1);border-radius:0}.ecran::before{aspect-ratio:4/5}
+.ecran::after{display:block;height:62%}
+.cartel{position:absolute;left:0;right:64px;bottom:22px;padding:0;min-height:0}
+.cartel h3{font-size:40px}.cartel p{font-size:15.5px;margin-top:10px}
+#pause{width:46px;height:46px;right:16px;bottom:22px}
+.projo{margin-bottom:6px}
+}
+</style>
+<div class="passe" aria-hidden="true"></div>
+<section class="evt nuit" id="evenements" data-decor="1">
+  <div class="cadre">
+    <div class="tete">
+      <h2>On y était</h2>
+      <p>Nos films, tournés sur place pendant le service. Choisissez une sortie, elle passe à l'écran.</p>
+    </div>
+    <div class="salle">
+      <div class="projo"><div class="ecran" id="ecran">
+        <video id="va" muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+        <video id="vb" muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+        <button type="button" id="pause" aria-label="Mettre le film en pause"><svg class="stop" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="lire" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.500v15l12-7.500z"/></svg></button>
+      </div><div class="cartel" aria-live="polite"><h3 id="ft"></h3><p id="fl"></p><span class="ou" id="fo"></span></div></div>
+      <ul class="tournee" id="tournee" aria-label="Nos sorties en film"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.carte{overflow-x:clip}.carte .cadre{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:'v t' 'v f';grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,90px);align-items:start;padding-top:clamp(30px,4vw,70px);padding-bottom:clamp(50px,6vw,90px)}
+.var{grid-area:v;align-self:center;position:relative;border-radius:50%;background:radial-gradient(closest-side,rgba(8,24,18,.78),rgba(8,24,18,.55) 70%,transparent);width:100%;max-width:640px;aspect-ratio:321/390;justify-self:center}
+.var svg{position:absolute;left:-14.02%;top:-10.26%;width:128.04%;height:120.51%;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 52%,#000 56%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 52%,#000 56%,transparent 100%)}
+.var .mer{position:absolute;font-size:13.5px;font-style:italic;color:#7fa3a8;letter-spacing:.02em;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.ville{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;color:var(--ecume)}
+.ville i{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.500px;border-radius:50%;background:var(--abysse);box-shadow:0 0 0 2px var(--lagon);transition:transform .2s,background .2s,box-shadow .2s}
+.ville.film i{background:var(--lagon)}
+.ville span{position:absolute;font-size:clamp(12.5px,1.05vw,15px);font-weight:600;line-height:1;white-space:nowrap;text-shadow:0 0 6px #0b2b2c,0 0 2px #0b2b2c;transition:color .2s}
+.ville.d span{left:33px;top:50%;transform:translateY(-50%)}.ville.g span{right:33px;top:50%;transform:translateY(-50%)}
+.ville.h span{left:50%;bottom:35px;transform:translateX(-50%)}.ville.b span{left:50%;top:35px;transform:translateX(-50%)}
+.ville:hover i{transform:scale(1.35)}
+.ville[aria-pressed=true] i{background:var(--braise);box-shadow:0 0 0 2px var(--braise),0 0 0 9px rgba(255,107,61,.28);transform:scale(1.15)}
+.ville[aria-pressed=true] span{color:#ffd9cb}
+.carte .texte{grid-area:t;align-self:end}.carte .bas{grid-area:f}.carte h2{font-size:clamp(38px,5.2vw,80px)}
+.carte .intro{margin-top:20px;color:var(--brume);max-width:44ch}
+.fiche{margin-top:clamp(26px,3vw,44px);padding-top:22px;border-top:1px solid rgba(194,196,178,.3);min-height:230px}
+.fiche h3{font-size:clamp(30px,3.2vw,46px);color:var(--lagon)}
+.fiche ul{list-style:none;margin:14px 0 0;padding:0}
+.fiche li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:12px 0;border-bottom:1px solid rgba(194,196,178,.16)}
+.fiche li div{flex:1 1 220px}.fiche li b{display:block;font-weight:600}.fiche li small{font-size:15px;color:var(--brume)}
+.fiche .voir{min-height:44px;padding:8px 18px 8px 14px;border-radius:3px;border:1.5px solid var(--lagon);background:none;color:var(--lagon);font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.fiche .voir:hover{background:var(--lagon);color:var(--encre)}.fiche .voir svg{width:11px;height:11px;fill:currentColor}
+.legende{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:14.5px;color:var(--brume)}
+.legende span{display:inline-flex;align-items:center;gap:9px}.legende i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--lagon)}.legende i.f{background:var(--lagon)}
+@media(max-width:900px){.carte .cadre{grid-template-columns:1fr;grid-template-areas:'t' 'v' 'f'}.fiche{min-height:0;margin-top:8px}.var{max-width:520px;margin-top:10px}}
+</style>
+<section class="carte nuit" id="carte" data-decor="1">
+  <div class="cadre">
+    <div class="var" id="var">
+      <svg viewBox="-45 -40 411 470" aria-hidden="true" focusable="false">
+        <defs>
+        <path id="cote" d="M0 260 C5 274 6 283 10.9 295 C15 307 17 315 21.9 317 C26 319 28 309 32.8 303 C37 297 39 290 43.7 289 C48 288 49 294 54.7 297 C61 300 66 303 72.9 303 C79 303 85 300 86 295 C87 290 83 284 76.500 281 C70 278 61 281 54.7 279 C49 277 50 275 47.4 271 C44 267 39 267 40.1 262 C41 257 44 252 51 249 C58 246 66 244 72.9 246 C79 248 75 255 81.6 259 C88 263 94 264 102.1 264 C110 264 113 260 120.3 261 C128 262 133 264 138.500 269 C144 274 142 283 147.3 285 C153 287 157 281 164 279 C171 277 172 275 178.6 276 C185 277 189 281 196.8 283 C204 285 211 279 215.1 286 C219 293 221 310 216.500 318 C212 326 197 322 193.2 325 C190 328 194 331 200.500 334 C207 337 218 338 226 338 C234 338 239 339 240.6 335 C243 331 237 330 235.500 319 C234 308 234 294 235.500 285 C237 276 238 283 242 278 C246 273 247 266 253 260 C259 254 259 250 269.7 248 C280 246 292 247 302.500 249 C313 251 314 254 321 257"/></defs>
+        <g>
+          <g fill="none" stroke="#8ed6cb" stroke-linejoin="round" stroke-linecap="round"><use href="#cote" stroke-width="56" stroke-opacity=".05"/><use href="#cote" stroke-width="34" stroke-opacity=".06"/><use href="#cote" stroke-width="16" stroke-opacity=".08"/>
+          <ellipse cx="273" cy="366" rx="33" ry="9" stroke-width="16" stroke-opacity=".07"/></g>
+          <path d="M-45 246 L0 260 C5 274 6 283 10.9 295 C15 307 17 315 21.9 317 C26 319 28 309 32.8 303 C37 297 39 290 43.7 289 C48 288 49 294 54.7 297 C61 300 66 303 72.9 303 C79 303 85 300 86 295 C87 290 83 284 76.500 281 C70 278 61 281 54.7 279 C49 277 50 275 47.4 271 C44 267 39 267 40.1 262 C41 257 44 252 51 249 C58 246 66 244 72.9 246 C79 248 75 255 81.6 259 C88 263 94 264 102.1 264 C110 264 113 260 120.3 261 C128 262 133 264 138.500 269 C144 274 142 283 147.3 285 C153 287 157 281 164 279 C171 277 172 275 178.6 276 C185 277 189 281 196.8 283 C204 285 211 279 215.1 286 C219 293 221 310 216.500 318 C212 326 197 322 193.2 325 C190 328 194 331 200.500 334 C207 337 218 338 226 338 C234 338 239 339 240.6 335 C243 331 237 330 235.500 319 C234 308 234 294 235.500 285 C237 276 238 283 242 278 C246 273 247 266 253 260 C259 254 259 250 269.7 248 C280 246 292 247 302.500 249 C313 251 314 254 321 257 L366 262 V-40 H-45Z" fill="#17443a" stroke="#8ed6cb" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>
+          <ellipse cx="273" cy="366" rx="33" ry="8" fill="#17443a" stroke="#8ed6cb" stroke-opacity=".55" stroke-width="1"/>
+          <g fill="none" stroke="#8ed6cb" stroke-opacity=".13" stroke-width="1" stroke-linecap="round"><path d="M96 228C120 196 128 170 122 132S140 70 132 40"/><path d="M112 236C140 204 150 176 146 140S166 84 160 50"/><path d="M230 226C246 190 240 160 256 128S262 84 280 60"/><path d="M40 226C58 206 60 180 52 150"/><path d="M198 250C214 220 206 196 220 170"/></g>
+        </g>
+      </svg>
+      <span class="mer" style="left:30%;top:91%">Méditerranée</span>
+      <span class="mer" style="left:68%;top:89.500%;font-size:12px">Giens</span>
+      <span class="mer" style="left:85%;top:98.500%;font-size:12px">Porquerolles</span>
+    </div>
+    <div class="texte">
+      <h2>Du bord de mer aux collines</h2>
+      <p class="intro">Marchés, fêtes de la bière, grands aïolis, ciné plein air, festivals. Touchez une commune pour voir ce qu'on y a servi.</p>
+    </div>
+    <div class="bas">
+      <div class="fiche" id="fiche" aria-live="polite"></div>
+      <div class="legende"><span><i class="f"></i>Sortie filmée</span><span><i></i>On y était aussi</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pourqui{padding:clamp(20px,3vw,50px) 0 clamp(60px,7vw,110px)}
+.pourqui .cadre>p{margin-top:14px;max-width:44ch;color:var(--brume);font-size:18px}
+.occasions{list-style:none;margin:clamp(26px,3vw,44px) 0 0;padding:clamp(6px,1vw,14px) clamp(18px,2.6vw,40px)}
+.occasions li+li{border-top:1px solid rgba(245,240,230,.16)}
+.occasions button{width:100%;display:grid;grid-template-columns:clamp(150px,17vw,260px) minmax(0,1.1fr) minmax(0,1fr) auto;align-items:center;gap:10px clamp(20px,3vw,56px);padding:clamp(22px,2.6vw,38px) 0;border:0;background:none;color:var(--ecume);text-align:left;cursor:pointer}
+.occasions b{font:800 clamp(30px,3.8vw,60px)/.95 Bricolage,sans-serif;font-stretch:76%;letter-spacing:-.01em;transition:color .25s,transform .35s cubic-bezier(.3,.7,.2,1)}
+.occasions span{color:var(--brume);font-size:17px;max-width:42ch}
+.occasions i{font-style:normal;font-weight:600;font-size:15.5px;white-space:nowrap;padding:10px 0;border-bottom:1px solid rgba(245,240,230,.5);transition:color .25s,border-color .25s}
+.occasions button:hover b,.occasions button:focus-visible b{color:var(--lagon);transform:translateX(10px)}
+.occasions button:hover i{color:var(--lagon);border-color:var(--lagon)}
+.occasions img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;transition:transform .5s cubic-bezier(.3,.7,.2,1)}.occasions button:hover img{transform:scale(1.04)}
+@media(max-width:820px){.occasions button{grid-template-columns:1fr;gap:8px}.occasions img{aspect-ratio:16/9;margin-bottom:10px}.occasions i{justify-self:start;margin-top:6px}}
+</style>
+<div class="passe" aria-hidden="true"></div>
+<section class="pourqui nuit" id="pour-qui" data-decor="2">
+  <div class="cadre">
+    <h2>Pour qui on allume le feu</h2>
+    <p>Une tablée de vingt ou une place de village entière : on adapte la formule, pas la cuisine.</p>
+    <ul class="occasions verre">
+      <li><button type="button" data-type="0"><img src="img/fete.webp" alt="Plateau de bouchées au bord d'une piscine, invités au coucher du soleil"><b>Mariages, anniversaires, fêtes de famille</b><span>Plateaux à partager, buffet, ou la grande marmite posée au milieu de la table.</span><i>Préparer mon devis</i></button></li>
+      <li><button type="button" data-type="2"><img src="img/occ-entreprise.webp" alt="Soirée à bord d'un catamaran au large d'Hyères, au coucher du soleil"><b>Entreprises, clubs, associations</b><span>Repas d'équipe, soirée de club, sortie en mer. Déjà servi au Club des Muguets et à bord d'un catamaran à Hyères.</span><i>Préparer mon devis</i></button></li>
+      <li><button type="button" data-type="3"><img src="img/occ-commune.webp" alt="Le stand O'Local au festival La Kermesse, l'équipe au comptoir"><b>Communes, comités des fêtes, festivals</b><span>Fêtes de la bière, grands aïolis, ciné plein air, festivals d'été. On arrive avec le stand et on tient jusqu'au bout de la nuit.</span><i>Préparer mon devis</i></button></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.table{padding:clamp(10px,2vw,30px) 0 clamp(70px,8vw,120px);overflow-x:clip}
+.table .tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;margin-bottom:clamp(22px,2.6vw,36px)}
+.table .tete p{max-width:36ch;color:var(--brume)}
+.rail{display:flex;gap:6px;margin:0;padding:0 var(--pad) 6px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);scrollbar-width:none;height:clamp(340px,52vh,520px)}
+.rail::-webkit-scrollbar{display:none}
+.rail li{flex:none;height:100%;scroll-snap-align:start}
+.rail .film{aspect-ratio:16/10;position:relative;overflow:hidden;border-radius:5px;background:#08120c}
+.rail .film video{width:100%;height:100%;object-fit:cover}
+.rail button{position:relative;display:block;height:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:5px;overflow:hidden;background:#08120c;color:#fff;text-align:left;cursor:pointer}
+.rail img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.rail button:hover img{transform:scale(1.06)}
+.rail button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,16,10,.88),rgba(6,16,10,.1) 48%);box-shadow:inset 0 0 0 0 var(--braise);transition:box-shadow .2s;border-radius:5px}
+.rail .nom{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;font:800 clamp(24px,2.2vw,32px)/1 Bricolage,sans-serif;font-stretch:76%}
+.rail .etat{position:absolute;z-index:1;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(6,16,10,.55);border:1.5px solid rgba(255,255,255,.8);transition:background .2s,border-color .2s,color .2s}
+.rail .etat svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.rail .etat .ok,.rail button[aria-pressed=true] .etat .plus{display:none}.rail button[aria-pressed=true] .etat .ok{display:block}
+.rail button[aria-pressed=true] .etat{background:var(--braise);border-color:var(--braise);color:var(--encre)}
+.rail button[aria-pressed=true]::after{box-shadow:inset 0 0 0 3px var(--braise)}
+.table .suite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;margin-top:22px;color:var(--brume)}
+.table .suite b{color:var(--ecume);font-weight:600}
+.pas{display:flex;gap:10px}.pas button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:none;color:var(--ecume);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}.pas button:hover{background:var(--ecume);color:var(--encre)}
+.pas svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.rail{height:clamp(300px,50vh,400px)}.rail .film{aspect-ratio:3/4}.pas{display:none}}
+</style>
+<section class="table nuit" id="table" data-decor="3">
+  <div class="cadre tete">
+    <h2>Et dans l'assiette</h2>
+    <p>Touchez un plat, il part dans votre demande de devis.</p>
+  </div>
+  <ul class="rail" id="plats">
+    <li class="film"><video class="auto" muted playsinline loop preload="metadata" disablepictureinpicture data-src="video/assiette.mp4" data-poster="img/v-assiette.webp" aria-label="Assiettes dressées à la chaîne, bol de rougail saucisse, brochettes sur la plancha, samoussas dans la friteuse."></video></li>
+  </ul>
+  <div class="cadre suite">
+    <p id="compte" aria-live="polite"><b>Aussi à la carte :</b> cari poulet combava, cabri massalé, bouchons, achards.</p>
+    <div class="pas"><button type="button" id="prec" aria-label="Plats précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="suiv" aria-label="Plats suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+</section>
+
+<style>
+.devis{background:linear-gradient(180deg,transparent,rgba(10,26,18,.35) 30%,rgba(10,26,18,.55))}
+.devis.frise::after{background:#0a1a12}
+.devis .cadre{max-width:1340px}
+.devis .sous{margin-top:16px;color:#d0cfbf;max-width:44ch}
+.devis .g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,80px);margin-top:clamp(30px,4vw,56px);align-items:start}
+.devis fieldset{border:0;margin:0 0 30px;padding:0}.devis legend,.devis label.t{display:block;font-weight:650;font-size:18px;margin-bottom:12px;padding:0}
+.puces{display:flex;flex-wrap:wrap;gap:9px}.puces label{position:relative;cursor:pointer}.puces input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.puces span{display:flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:3px;background:rgba(6,18,12,.35);box-shadow:inset 0 0 0 1.5px rgba(208,207,191,.6);font-weight:550;transition:background .15s,color .15s,box-shadow .15s}
+.puces label:hover span{box-shadow:inset 0 0 0 1.5px var(--ecume)}
+.puces input:checked+span{background:var(--ecume);color:var(--encre);box-shadow:none}.puces input:focus-visible+span{outline:3px solid var(--lagon);outline-offset:3px}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.champs .l{grid-column:1/-1}
+.champs input,.champs textarea{width:100%;min-height:52px;padding:12px 16px;border:1.5px solid rgba(208,207,191,.6);border-radius:5px;background:rgba(6,18,12,.5);color:var(--ecume);font:450 17px/1.4 Bricolage,sans-serif}
+.champs input::placeholder{color:#a9ae9b}
+.champs input:focus,.champs textarea:focus{border-color:var(--lagon);outline:2px solid var(--lagon);outline-offset:1px}
+.champs textarea{min-height:110px;resize:vertical}
+.nb{display:flex;align-items:center;gap:18px}.nb input{flex:1;accent-color:var(--braise);height:44px}.nb output{font:800 52px/1 Bricolage,sans-serif;font-stretch:76%;min-width:2.600em;text-align:right;font-variant-numeric:tabular-nums}
+.bon{position:sticky;top:24px;background:rgba(10,26,18,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(245,240,230,.14);border-radius:5px;padding:clamp(20px,2.400vw,32px);box-shadow:0 24px 60px rgba(4,12,8,.45)}
+.bon h3{font-size:30px;margin-bottom:16px}
+.bon pre{margin:0 0 22px;padding:16px 18px;border-radius:18px 18px 4px 18px;background:var(--ecume);color:var(--encre);white-space:pre-wrap;font:450 16px/1.5 Bricolage,sans-serif;overflow-wrap:anywhere}
+.bon .btn{width:100%;margin-top:10px}.bon small{display:block;margin-top:16px;font-size:15px;line-height:1.45;color:var(--brume)}.bon small a{color:var(--ecume);font-weight:600}
+@media(max-width:900px){.devis .g{grid-template-columns:1fr}.bon{position:static}}
+@media(max-width:520px){.champs{grid-template-columns:1fr}}
+</style>
+<div class="passe" aria-hidden="true"></div>
+<section class="devis nuit frise" id="devis" data-decor="0">
+  <div class="cadre">
+    <h2><span style="white-space:nowrap">Racontez-nous</span> votre fête</h2>
+    <p class="sous">Trois réglages, deux mots, et le message est prêt à partir.</p>
+    <form class="g" id="form" novalidate>
+      <div>
+        <fieldset><legend>C'est pour</legend><div class="puces" id="types"></div></fieldset>
+        <fieldset><legend id="lnb">Combien de personnes ?</legend><div class="nb"><input type="range" id="nb" min="10" max="300" step="5" value="60" aria-labelledby="lnb"><output id="nbo" for="nb">60</output></div></fieldset>
+        <fieldset><legend>Ce qui vous fait envie</legend><div class="puces" id="envies"></div></fieldset>
+        <div class="champs">
+          <div><label class="t" for="date">Date prévue</label><input type="date" id="date"></div>
+          <div><label class="t" for="lieu">Ville</label><input type="text" id="lieu" placeholder="Hyères" autocomplete="address-level2"></div>
+          <div class="l"><label class="t" for="nom">Votre prénom</label><input type="text" id="nom" autocomplete="given-name"></div>
+          <div class="l"><label class="t" for="note">Allergies, horaires, une envie particulière ?</label><textarea id="note"></textarea></div>
+        </div>
+      </div>
+      <aside class="bon">
+        <h3>Votre message</h3>
+        <pre id="msg" aria-live="polite"></pre>
+        <a class="btn" id="sms" href="sms:+33645635062">Envoyer par SMS</a>
+        <button class="btn creux" type="button" id="copier">Copier le message</button>
+        <a class="btn creux" href="https://ig.me/m/olocal_lacrau" target="_blank" rel="noopener">Ouvrir Instagram</a>
+        <small>Rien ne part tout seul : le message s'ouvre dans vos SMS, c'est vous qui l'envoyez. Ou appelez-nous au <a href="tel:+33645635062">06 45 63 50 62</a>.</small>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{position:relative;z-index:1;background:#0a1a12;color:var(--ecume);padding:clamp(90px,10vw,150px) 0 36px}
+footer .cadre{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 60px;align-items:end}
+footer .titre{font-size:clamp(84px,19vw,300px);line-height:.78;letter-spacing:-.02em}
+footer .fournaise{position:relative;overflow:hidden;height:clamp(250px,44vw,640px);margin:calc(clamp(110px,11vw,160px)*-1) 0 clamp(30px,4vw,60px);background:#0d0907}
+footer .fournaise video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+footer .fournaise::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d0907,rgba(13,9,7,0) 16%,rgba(13,9,7,0) 72%,#0d0907);pointer-events:none}
+.fournaise .astuce{position:absolute;z-index:1;left:var(--pad);bottom:14px;font-size:14.5px;color:var(--brume);margin:0}
+footer .coin{display:flex;align-items:end;gap:22px}
+footer .coin img{width:clamp(84px,9vw,128px);height:auto;border-radius:50%}
+footer p{font-size:17px;line-height:1.7;color:var(--brume)}footer p a{color:var(--ecume);font-weight:600;text-underline-offset:4px}
+@media(max-width:1000px){footer .cadre{grid-template-columns:1fr}footer .coin{align-items:center;gap:18px}}
+.flot{position:fixed;z-index:20;right:18px;bottom:18px;background:rgba(14,29,22,.72);color:var(--ecume);border-color:rgba(245,240,230,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:translateY(120px);transition:transform .35s,background .2s}.flot.on{transform:none}.flot.on.cache{transform:translateY(120px)}
+@media(max-width:700px){.flot{min-height:44px;padding:8px 16px;font-size:15px}}.flot:hover{background:var(--ecume);color:var(--encre)}
+</style>
+<footer>
+  <div class="fournaise">
+    <video class="lave" muted playsinline loop preload="none" disablepictureinpicture data-src="video/piton.mp4" poster="img/v-piton.webp" aria-label="Le Piton de la Fournaise en éruption au crépuscule : fontaine de lave au sommet, coulées incandescentes sur les flancs, panache de cendres."></video>
+    <p class="astuce">Le Piton de la Fournaise, île de La Réunion</p>
+  </div>
+  <div class="cadre">
+    <div class="titre">O'Local</div>
+    <div class="coin">
+      <img src="img/mascotte.webp" loading="eager" decoding="async" width="1293" height="1094" alt="La mascotte d'O'Local : un oiseau en toque, cuillère en bois à la main, entouré de légumes et d'une fleur de vanille.">
+      <p>Traiteur événementiel<br>Cuisine réunionnaise et cuisine du monde<br>La Crau, Var<br><a href="tel:+33645635062">06 45 63 50 62</a><br><a href="https://www.instagram.com/olocal_lacrau/" target="_blank" rel="noopener">@olocal_lacrau sur Instagram</a></p>
+    </div>
+  </div>
+</footer>
+<a class="btn flot" id="flot" href="#devis">Demander un devis</a>
+
+<style>
+/* variante volcan : basalte du Piton et lave. Le fond est une croute de lave refroidie rendue dans Blender. */
+.nuit,footer,.flot,#decor{--abysse:#120d0b;--ocean:#1c1512;--hauts:#3a2419;--lagon:#ffd49a;--ecume:#fbf1e4;--embrun:#f0dccb;--brume:#e6d6c9;--braise:#ff6a2b;--encre:#150f0c}
+body{background:#120d0b}
+#decor{background:#120d0b;opacity:1}
+#decor .croute{position:absolute;left:0;right:0;top:0;height:calc(100% + var(--per,3000px));background:url(img/croute.webp) 50% 0/max(100%,900px) auto repeat-y;transform:translate3d(0,var(--cy,0px),0);will-change:transform}
+#decor .froid{position:absolute;inset:0;overflow:hidden;transform:translate3d(0,var(--f,0px),0);will-change:transform}
+#decor .froid .croute{filter:grayscale(1) brightness(.72);transform:translate3d(0,calc(var(--cy,0px) - var(--f,0px)),0)}
+#decor .froid::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:150px;background:linear-gradient(rgba(255,98,30,.30),rgba(255,98,30,.08) 45%,transparent)}
+.nuit h2,.nuit h3,.nuit p,.nuit .intro,.nuit .legende,.tournee,.ville span{text-shadow:none}
+.verre{background:#1c1512;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(251,241,228,.2)}
+@media(min-width:1021px){.tournee{background:#1c1512;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.bon{background:#0d0907;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(251,241,228,.2);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.evt .tete,.tournee li,.tournee li:first-child,.fiche,.fiche li,.occasions li+li{border-color:rgba(251,241,228,.24)}
+@media(max-width:1020px){.tournee li,.tournee li:first-child{border:0}}
+.puces span{background:#1c1512;box-shadow:inset 0 0 0 1.5px rgba(251,241,228,.6)}
+.champs input,.champs textarea{background:#1c1512;border-color:rgba(251,241,228,.6)}
+.champs input::placeholder{color:#c4b2a4}
+.btn.creux{border-color:rgba(251,241,228,.6)}
+.pas button{border-color:rgba(251,241,228,.6)}
+.occasions i{border-color:rgba(251,241,228,.6)}
+.devis{background:linear-gradient(180deg,rgba(18,13,11,.0),rgba(18,13,11,.82) 140px,#120d0b 420px)}.devis.frise::after{background:#120d0b}
+.devis .sous{color:var(--brume)}
+footer{background:#0d0907;padding-top:clamp(110px,11vw,160px)}
+.flot{background:#0d0907;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(251,241,228,.6)}
+.var{background:radial-gradient(closest-side,#16100d,#16100d 62%,transparent)}
+.var svg path[fill],.var svg ellipse[fill]{fill:#3a2419}
+.var svg [stroke="#8ed6cb"]{stroke:#ffb36b}
+.var .mer{color:#cdb9aa}
+.ville span{text-shadow:0 0 6px #3a2419,0 0 2px #3a2419}
+.ville[aria-pressed=true] span{color:#ffe2cf}
+.ville[aria-pressed=true] i{box-shadow:0 0 0 2px var(--braise),0 0 0 9px rgba(255,106,43,.32)}
+.fiche h3,.cartel .ou{color:var(--lagon)}
+.btn:hover{background:var(--lagon);border-color:var(--lagon)}
+.nb input{accent-color:#ff6a2b}
+/* la coulee de lave : un canvas fixe sous le contenu, et des dalles de basalte la ou elle passe sous un texte */
+#lave{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#dalles{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden}
+#dalles i{position:absolute;background:#17110e;border-radius:7px;box-shadow:0 0 0 1px rgba(251,241,228,.07),0 10px 30px rgba(0,0,0,.45)}
+#dalles i.rond{border-radius:18px}
+.passe{height:clamp(70px,13vh,150px)}
+</style>
+<script>
+{
+/* ---- tout le site est precharge : photos d'abord, puis chaque video gardee en memoire pour s'afficher sans attente ---- */
+const MEDIA=self.MEDIA={};self.media=u=>MEDIA[u]||u;
+{const vids=['soiree-reunionnaise','rocbaron','fire-summer','kermesse','azur-festival','catamaran','solliestoucas-biere','caisses-savon','belgentier','azur-music','assiette','club','place','piton'].map(n=>`video/${n}.mp4`);
+ const imgs=[...new Set([...document.querySelectorAll('img[src]')].map(i=>i.getAttribute('src')).concat(['soiree-reunionnaise','rocbaron','fire-summer','kermesse','azur-festival','catamaran','solliestoucas-biere','caisses-savon','belgentier','azur-music','assiette','club','place'].map(n=>`img/v-${n}.webp`)))];
+ const go=async()=>{imgs.forEach(u=>{const m=new Image();m.decoding='async';m.src=u});
+  for(const u of vids){try{const b=await (await fetch(u)).blob();MEDIA[u]=URL.createObjectURL(b)}catch{const v=document.createElement('video');v.muted=true;v.preload='auto';v.src=u}}};
+ if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',()=>setTimeout(go,300),{once:true});}
+
+const $=i=>document.getElementById(i), calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- plats et types ---- */
+const PLATS=['Rougail saucisse','Cari poulet combava','Cabri massalé','Bonbons piment','Samoussas','Bouchons','Achards','Bol renversé','Brochettes et frites maison','Planches','Verrines'];
+const TYPES=['Mariage','Anniversaire','Entreprise ou club','Festival ou fête de village','Autre'];
+const choisis=new Set();
+const PHOTOS=[[0,'rougail','Assiette de rougail saucisse, riz, haricots rouges et piment.'],[3,'bonbons','Plateau de bonbons piment dorés.'],[4,'voyage','Samoussas et bouchées frites autour de leur sauce.'],[8,'brochettes','Planche de brochettes de poulet sur des frites maison.'],[7,'bol','Bol renversé, œuf au plat et légumes sautés.'],[9,'planche','Planche de charcuterie, fromages et bouchées chaudes.'],[10,'verrines','Verrines de crème et de fruits rouges dans leurs bocaux.']];
+$('plats').insertAdjacentHTML('beforeend',PHOTOS.map(p=>`<li><button type="button" data-p="${p[0]}" aria-pressed="false" aria-label="${PLATS[p[0]]}, ajouter à ma demande"><img src="img/${p[1]}.webp" alt="${p[2]}"><span class="nom">${PLATS[p[0]]}</span><span class="etat"><svg class="plus" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg><svg class="ok" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9.500l3.500 3.500 7.500-8"/></svg></span></button></li>`).join(''));
+const pas=d=>$('plats').scrollBy({left:d*Math.max(320,$('plats').clientWidth*.6),behavior:calme?'auto':'smooth'});
+$('prec').onclick=()=>pas(-1);$('suiv').onclick=()=>pas(1);
+$('envies').innerHTML=PLATS.map((p,i)=>`<label><input type="checkbox" id="envie-${i}" data-i="${i}"><span>${p}</span></label>`).join('');
+$('types').innerHTML=TYPES.map((t,i)=>`<label><input type="radio" name="type" id="type-${i}" value="${t}" ${i==1?'checked':''}><span>${t}</span></label>`).join('');
+const aller=e=>e.scrollIntoView({behavior:calme?'auto':'smooth',block:'start'});
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{$('type-'+b.dataset.type).checked=true;maj();aller($('devis'))});
+
+/* ---- message de devis ---- */
+function message(){
+  const type=document.querySelector('[name=type]:checked')?.value, d=$('date').value, l=$('lieu').value.trim(), n=$('nom').value.trim(), o=$('note').value.trim();
+  const env=[...choisis].sort((a,b)=>a-b).map(i=>PLATS[i].toLowerCase()), nb=+$('nb').value;
+  let t=`Bonjour O'Local !\nJ'organise un événement (${type.toLowerCase()}) pour ${nb>=300?'300 personnes ou plus':'environ '+nb+' personnes'}`;
+  if(l)t+=` à ${l}`;
+  if(d){const [a,m,j]=d.split('-').map(Number);t+=`, le ${new Date(a,m-1,j).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`}
+  t+='.';
+  if(env.length)t+=`\nCe qui nous tente : ${env.join(', ')}.`;
+  if(o)t+=`\nÀ savoir : ${o}`;
+  t+='\nPouvez-vous me faire un devis ?'; if(n)t+=`\n${n}`;
+  return t;
+}
+function maj(){
+  $('nbo').textContent=$('nb').value>=300?'300+':$('nb').value;
+  document.querySelectorAll('[data-p]').forEach(b=>{const s=choisis.has(+b.dataset.p);b.setAttribute('aria-pressed',s)});
+  const nc=choisis.size;$('compte').innerHTML=nc?`<b>${nc} ${nc>1?'envies':'envie'} dans votre demande.</b> Vous pourrez en ajouter d'autres plus bas.`:'<b>Aussi à la carte :</b> cari poulet combava, cabri massalé, bouchons, achards.';
+  document.querySelectorAll('#envies input').forEach(c=>c.checked=choisis.has(+c.dataset.i));
+  const m=message();$('msg').textContent=m;$('sms').href='sms:+33645635062?&body='+encodeURIComponent(m);
+}
+$('plats').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p;choisis.has(i)?choisis.delete(i):choisis.add(i);maj()});
+$('form').addEventListener('input',e=>{if(e.target.dataset.i)e.target.checked?choisis.add(+e.target.dataset.i):choisis.delete(+e.target.dataset.i);maj()});
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('copier').onclick=async()=>{const b=$('copier');try{await navigator.clipboard.writeText(message());b.textContent='Message copié'}catch{const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Message sélectionné, copiez-le'}setTimeout(()=>b.textContent='Copier le message',2500)};
+const demain=new Date();$('date').min=`${demain.getFullYear()}-${String(demain.getMonth()+1).padStart(2,'0')}-${String(demain.getDate()).padStart(2,'0')}`;
+/* garde la saisie si la page se recharge */
+const etat=()=>({c:[...choisis],t:document.querySelector('[name=type]:checked')?.id,v:['nb','date','lieu','nom','note'].map(i=>$(i).value)});
+const rendre=d=>{if(d?.v){d.c.forEach(i=>{if(i<PLATS.length)choisis.add(i)});['nb','date','lieu','nom','note'].forEach((i,k)=>$(i).value=d.v[k]);if($(d.t))$(d.t).checked=true}maj()};
+self.claude?.hot?.snapshot?.(etat); self.claude?.hot?.ready?self.claude.hot.ready(rendre):rendre();
+
+/* ---- les films : un seul ecran, la liste des sorties le pilote, chaque film enchaine sur le suivant ---- */
+const FILMS=[
+ ['soiree-reunionnaise','Soirée réunionnaise','Août 2024','La Crau','Une rue entière à table, les danseuses entre les tablées et nos assiettes qui sortent en continu.'],
+ ['rocbaron','Fête de la bière','Septembre 2025','Rocbaron','Service sous le chapiteau en fin de journée, puis concert jusqu\'à la nuit.'],
+ ['fire-summer','Fire Summer Festival','Août 2025','','L\'équipe au comptoir, la foule devant les camions, la scène qui s\'allume.'],
+ ['kermesse','Festival La Kermesse','Été 2025','La Seyne-sur-Mer','Le stand, l\'ardoise du jour et la grande scène à deux pas.'],
+ ['azur-festival','Azur Festival','Juillet 2025','','Le camion entre deux échassières l\'après-midi, le public et le néon une fois la nuit tombée.'],
+ ['catamaran','Soirée sur un catamaran','Mai 2025','Hyères','Buffet à bord au départ du port, retour au coucher du soleil.'],
+ ['solliestoucas-biere','Fête de la bière','Octobre 2024','Solliès-Toucas','Le stand monté dans l\'après-midi, la place pleine le soir et quelques pas de danse devant le comptoir.'],
+ ['caisses-savon','Course de caisses à savon','Octobre 2024','','Pendant la course, rougail saucisse en bol et grande marmite au stand.'],
+ ['belgentier','Fête du village','Août 2024','Belgentier','La plancha tourne, la place se remplit, les terrasses restent pleines tard.'],
+ ['azur-music','Azur Music Festival','Juillet 2024','','L\'équipe qui danse derrière le comptoir, les brochettes sur la plancha, la scène au loin.']];
+const ecran=$('ecran'),vids=[$('va'),$('vb')],bpause=$('pause');
+let fi=-1,face=0,arret=calme,visible=false,pret=false;
+$('tournee').innerHTML=FILMS.map((f,i)=>`<li><button type="button" data-f="${i}" aria-pressed="false"><span class="n">${f[1]}</span><span class="q">${f[2]}</span><span class="o">${f[3]||'Var'}</span><img class="aff" src="img/v-${f[0]}.webp" alt=""><i class="barre"></i></button></li>`).join('');
+const rangs=[...document.querySelectorAll('[data-f]')];
+function projeter(i,lance){
+  if(i===fi&&!lance)return; const neuf=i!==fi; fi=i; const f=FILMS[i];
+  rangs.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.style.setProperty('--p',0)});
+  $('ft').textContent=f[1];$('fl').textContent=f[4];$('fo').textContent=[f[3],f[2]].filter(Boolean).join(', ');
+  if(neuf){const anc=vids[face];face=1-face;const v=vids[face];v.poster=`img/v-${f[0]}.webp`;v.src=media(`video/${f[0]}.mp4`);v.classList.add('on');anc.classList.remove('on');anc.pause()}
+  if(lance)arret=false;
+  jouer();
+}
+function jouer(){
+  const v=vids[face]; bpause.classList.toggle('arret',arret);bpause.setAttribute('aria-label',arret?'Lancer le film':'Mettre le film en pause');
+  if(fi<0)return; if(visible&&!arret)v.play().catch(()=>{});else v.pause();
+}
+vids.forEach(v=>{
+  v.addEventListener('ended',()=>{if(v===vids[face])projeter((fi+1)%FILMS.length)});
+  v.addEventListener('timeupdate',()=>{if(v===vids[face]&&v.duration)rangs[fi].style.setProperty('--p',(v.currentTime/v.duration).toFixed(3))});
+});
+$('tournee').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)projeter(+b.dataset.f,true)});
+bpause.onclick=()=>{arret=!arret;jouer()};
+new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&!pret){pret=true;projeter(0)}},{rootMargin:'500px 0px'}).observe(ecran);
+new IntersectionObserver(es=>{visible=es[es.length-1].intersectionRatio>=.3;jouer()},{threshold:[0,.3,.6]}).observe(ecran);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)vids[face].pause();else jouer()});
+
+/* ---- petites boucles hors ecran principal : chargees a l'approche, en lecture seulement quand on les voit ---- */
+document.querySelectorAll('video.auto').forEach(v=>{
+  new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!v.poster)v.poster=v.dataset.poster},{rootMargin:'500px 0px'}).observe(v);
+  if(calme){v.controls=true;v.src=media(v.dataset.src);return}
+  new IntersectionObserver(es=>{const vu=es[es.length-1].intersectionRatio>=.35;if(vu){if(!v.src)v.src=media(v.dataset.src);v.play().catch(()=>{})}else v.pause()},{threshold:[0,.35,.7]}).observe(v);
+});
+
+new IntersectionObserver(es=>$('flot').classList.toggle('cache',es[es.length-1].isIntersecting),{rootMargin:'-25% 0px -5% 0px'}).observe(document.querySelector('.occasions'));
+
+/* ---- carte du Var : positions calculees depuis les coordonnees reelles des communes ---- */
+const VILLES=[
+ ['La Crau',55.5,55.1,'d',[['Soirée réunionnaise avec danseuses','Août 2024',0]],'Notre base. C\'est d\'ici que partent les marmites.'],
+ ['Hyères',68,62.8,'d',[['Soirée sur un catamaran','Mai 2025',5],['Soirée aux Halles Victoria','Octobre 2025']]],
+ ['Toulon',22.7,61.5,'h',[['Club des Muguets','Juin 2025'],['Marché du Mourillon','']]],
+ ['La Seyne-sur-Mer',11.1,67.7,'b',[['Festival La Kermesse','Été 2025',3]],'','La Seyne'],
+ ['Carqueiranne',55.2,69.2,'b',[['Marché','']]],
+ ['Le Pradet',43.9,66.7,'g',[['Marché','']]],
+ ['Solliès-Toucas',44.3,40.8,'g',[['Fête de la bière','Octobre 2024',6],['Ciné plein air','Juillet 2025'],['Grand aïoli','Juillet 2024']]],
+ ['Belgentier',38.6,30.8,'g',[['Fête du village','Août 2024',8]]],
+ ['Pierrefeu-du-Var',71.6,36.4,'d',[['Grand aïoli','Juillet 2025']],'','Pierrefeu'],
+ ['Cuers',54.8,32.6,'d',[['Fèt Kaf','Décembre 2024']]],
+ ['Rocbaron',59.1,15.9,'b',[['Fête de la bière','Septembre 2025',1],['Les Nocturnes','Juin 2024']]],
+ ['Forcalqueiret',57.9,7.4,'d',[]],
+ ['Néoules',40,14.6,'g',[]],
+ ['Carnoules',81.4,16.2,'b',[]]];
+const jeu='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.500v15l12-7.500z"/></svg>';
+$('var').insertAdjacentHTML('beforeend',VILLES.map((v,i)=>`<button type="button" class="ville ${v[3]}${v[4].some(s=>s[2]!=null)?' film':''}" style="left:${v[1]}%;top:${v[2]}%" data-v="${i}" aria-pressed="false" aria-label="${v[0]}"><i></i><span>${v[6]||v[0]}</span></button>`).join(''));
+const points=[...document.querySelectorAll('[data-v]')];
+function ville(i){
+  const v=VILLES[i]; points.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  $('fiche').innerHTML=`<h3>${v[0]}</h3>`+(v[5]?`<p style="margin-top:10px;color:var(--brume)">${v[5]}</p>`:'')+(v[4].length?'<ul>'+v[4].map(s=>`<li><div><b>${s[0]}</b>${s[1]?`<small>${s[1]}</small>`:''}</div>${s[2]!=null?`<button type="button" class="voir" data-voir="${s[2]}">${jeu}Voir le film</button>`:''}</li>`).join('')+'</ul>':'<p style="margin-top:10px;color:var(--brume)">On y était aussi. Votre commune n\'est pas sur la carte ? Demandez, on se déplace.</p>');
+}
+$('var').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)ville(+b.dataset.v)});
+$('fiche').addEventListener('click',e=>{const b=e.target.closest('[data-voir]');if(b){pret=true;projeter(+b.dataset.voir,true);aller($('evenements'))}});
+ville(0);
+
+/* ---- descente 3D calculee dans Blender, pilotee par le defilement ----
+   film = H.264 decode a l'avance par paquets de 8 images (WebCodecs) ; apercu = images legeres affichees en attendant.
+   Entre deux images, on prolonge le zoom de la camera : le mouvement reste continu meme si l'on defile tout doucement. */
+const SUITES={"large":{"dos":"f","n":240,"a":110,"lots":12,"mv":[[1.01766,0.00246,-0.01181,1.01891,-0.00455,0.00107],[1.01643,0.00204,-0.01212,1.01788,-0.00451,0.00101],[1.01747,0.00224,-0.01228,1.01935,-0.00451,0.001],[1.01613,0.00229,-0.01114,1.01821,-0.00441,0.001],[1.01615,0.00203,-0.0125,1.0181,-0.00451,0.00097],[1.01684,0.00199,-0.01275,1.01895,-0.00445,0.00093],[1.01671,0.00217,-0.01202,1.01855,-0.00449,0.00095],[1.01741,0.00236,-0.01164,1.01944,-0.00456,0.00091],[1.01702,0.00245,-0.0116,1.01933,-0.0045,0.00091],[1.01682,0.00226,-0.01198,1.01888,-0.00446,0.00091],[1.01633,0.00234,-0.01136,1.01896,-0.0044,0.00088],[1.01726,0.00243,-0.01162,1.02022,-0.00449,0.00081],[1.01628,0.00233,-0.01167,1.0187,-0.00439,0.0009],[1.01602,0.00222,-0.01258,1.0191,-0.00438,0.00084],[1.0175,0.00226,-0.01187,1.01936,-0.00451,0.00086],[1.01579,0.00231,-0.01191,1.0189,-0.00428,0.00086],[1.01567,0.00257,-0.01187,1.0192,-0.00434,0.00084],[1.01655,0.00229,-0.01311,1.02032,-0.00417,0.0007],[1.01564,0.00255,-0.01153,1.01908,-0.00428,0.00082],[1.01649,0.00249,-0.01231,1.01894,-0.00433,0.0008],[1.01646,0.0025,-0.01248,1.01893,-0.0043,0.00078],[1.01668,0.00251,-0.01309,1.01998,-0.00422,0.00065],[1.01701,0.00237,-0.01351,1.01896,-0.00419,0.00071],[1.01821,0.00235,-0.01297,1.01939,-0.00437,0.0007],[1.0181,0.00222,-0.01534,1.01864,-0.00416,0.00066],[1.01816,0.00242,-0.01323,1.01947,-0.0043,0.00065],[1.01616,0.00272,-0.01138,1.0172,-0.00417,0.0007],[1.01779,0.00258,-0.01253,1.01886,-0.00427,0.00067],[1.01648,0.00245,-0.01457,1.01958,-0.00403,0.00055],[1.01832,0.00239,-0.01328,1.01871,-0.00419,0.00064],[1.01653,0.00243,-0.01306,1.01777,-0.00414,0.00066],[1.01782,0.00282,-0.01121,1.0182,-0.00425,0.00063],[1.01517,0.00265,-0.01152,1.0173,-0.0041,0.00066],[1.01783,0.00268,-0.01377,1.01753,-0.00396,0.00062],[1.01721,0.00265,-0.01315,1.01805,-0.00389,0.00062],[1.01785,0.00282,-0.01119,1.01788,-0.00421,0.00059],[1.01583,0.00259,-0.01345,1.01709,-0.00414,0.0006],[1.0176,0.00284,-0.01194,1.01743,-0.00413,0.00056],[1.01693,0.00259,-0.01429,1.01724,-0.00387,0.00055],[1.01724,0.00285,-0.01158,1.0177,-0.00401,0.00053],[1.01683,0.00264,-0.01378,1.01684,-0.00387,0.00057],[1.01687,0.0029,-0.01166,1.01694,-0.00395,0.00058],[1.01498,0.00257,-0.0135,1.01643,-0.00402,0.00056],[1.01689,0.00277,-0.01348,1.01674,-0.00371,0.00059],[1.01615,0.00267,-0.01407,1.01635,-0.00392,0.00055],[1.01771,0.00291,-0.01266,1.01718,-0.00395,0.00049],[1.01571,0.003,-0.01129,1.01599,-0.00382,0.00058],[1.01818,0.0031,-0.01106,1.01779,-0.00413,0.0004],[1.018,0.00307,-0.01268,1.01681,-0.00383,0.00052],[1.01766,0.0032,-0.01091,1.01727,-0.00401,0.00043],[1.01776,0.00303,-0.01314,1.01641,-0.00381,0.00052],[1.01791,0.00314,-0.01184,1.01683,-0.00389,0.00047],[1.01794,0.00314,-0.01214,1.01645,-0.00386,0.00051],[1.01697,0.00303,-0.01411,1.01577,-0.00362,0.00055],[1.01814,0.00313,-0.01304,1.01633,-0.00376,0.00051],[1.01697,0.00298,-0.01538,1.01607,-0.00348,0.00052],[1.01687,0.00288,-0.0144,1.01572,-0.00372,0.00055],[1.01706,0.00327,-0.01112,1.01625,-0.00382,0.00049],[1.01697,0.00296,-0.0135,1.01631,-0.00373,0.00049],[1.01787,0.00317,-0.01203,1.01656,-0.00383,0.00046],[1.01759,0.00311,-0.0136,1.01564,-0.00359,0.00057],[1.01555,0.00279,-0.01445,1.01617,-0.00388,0.0005],[1.01758,0.00276,-0.01462,1.01622,-0.00369,0.00051],[1.01601,0.0027,-0.01559,1.01549,-0.00371,0.00053],[1.01786,0.00303,-0.01438,1.01579,-0.00351,0.00055],[1.01889,0.00299,-0.0142,1.01619,-0.00371,0.00048],[1.01754,0.00288,-0.01713,1.01484,-0.00316,0.00068],[1.01836,0.00322,-0.01656,1.01461,-0.00317,0.00071],[1.01659,0.00276,-0.01644,1.01476,-0.00357,0.0006],[1.01497,0.00255,-0.01822,1.01421,-0.0037,0.00056],[1.018,0.00315,-0.01665,1.01431,-0.00315,0.0007],[1.0166,0.00286,-0.01651,1.0153,-0.00345,0.00052],[1.01721,0.0032,-0.01484,1.01429,-0.00326,0.00064],[1.0138,0.00233,-0.02079,1.0127,-0.00384,0.00056],[1.01572,0.00263,-0.01914,1.01309,-0.00348,0.00062],[1.01628,0.00284,-0.0184,1.01337,-0.00338,0.00064],[1.01694,0.003,-0.01761,1.01398,-0.0034,0.00064],[1.01637,0.00288,-0.01788,1.01399,-0.00353,0.0006],[1.01833,0.00326,-0.01613,1.01427,-0.00319,0.00064],[1.01445,0.0026,-0.02133,1.01316,-0.00354,0.00058],[1.01428,0.00233,-0.02169,1.01176,-0.00356,0.00065],[1.01419,0.00238,-0.02264,1.01045,-0.00349,0.00062],[1.01665,0.00292,-0.0196,1.01447,-0.00301,0.00051],[1.01484,0.00261,-0.02098,1.0127,-0.00347,0.00057],[1.01767,0.00322,-0.01824,1.01236,-0.0028,0.00084],[1.01347,0.00218,-0.02437,1.01043,-0.00343,0.00073],[1.01436,0.00236,-0.02375,1.01039,-0.00314,0.0008],[1.01316,0.0021,-0.02515,1.00985,-0.00341,0.00077],[1.01551,0.00257,-0.02389,1.00957,-0.00261,0.00097],[1.01359,0.00217,-0.02483,1.0098,-0.00322,0.00077],[1.01655,0.00272,-0.02156,1.00973,-0.00261,0.00099],[1.01281,0.00245,-0.0264,1.00906,-0.00327,0.001],[1.01099,0.00188,-0.0286,1.00715,-0.0038,0.00077],[1.01256,0.00213,-0.02771,1.00783,-0.00323,0.00084],[1.01173,0.00193,-0.02918,1.00497,-0.00341,0.00065],[1.01088,0.00203,-0.0292,1.00655,-0.00363,0.00078],[1.00898,0.00131,-0.03049,1.00359,-0.00423,0.00043],[1.00903,0.00157,-0.03098,1.00338,-0.00413,0.00054],[1.00867,0.00142,-0.03183,0.99994,-0.00418,0.00025],[1.00867,0.00101,-0.03292,0.99884,-0.00414,2e-05],[1.01001,0.00101,-0.03043,1.00062,-0.00353,1e-05],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.01579,0.00821,0.0059,1.01646,3e-05,-0.00015],[1.01284,0.0002,0.00247,1.00876,5e-05,3e-05],[1.00625,0.00022,0.00113,1.006,2e-05,-0.00014],[1.00915,0.00024,0.00117,1.00572,3e-05,-0.00011],[1.00682,-0.00054,0.00068,1.00444,8e-05,-0.00022],[1.00759,-0.00052,0.00111,1.00457,8e-05,-0.0002],[1.00738,-0.00159,0.00049,1.004,0.0001,-0.00021],[1.00797,-0.00158,0.00067,1.00434,8e-05,-0.00021],[1.00874,-0.00178,0.00057,1.00563,0.00011,-0.00036],[1.00927,-0.00146,0.00163,1.00635,2e-05,-0.00045],[1.01069,-0.00038,0.00096,1.00917,3e-05,-0.00055],[1.01065,0.00039,0.00124,1.00937,3e-05,-0.00062],[1.01059,-0.00161,0.00124,1.00628,6e-05,-0.00031],[1.01109,-0.0005,0.0014,1.01039,4e-05,-0.00052],[1.01123,-0.00186,0.00161,1.00863,9e-05,-0.00049],[1.01283,-0.00085,3e-05,1.00959,0.00021,-0.00056],[1.01289,-0.00125,0.0026,1.01099,-1e-05,-0.00062],[1.01377,-0.00111,0.00131,1.01002,0.00011,-0.00062],[1.0143,-0.00125,0.0027,1.01082,-1e-05,-0.00062],[1.01629,-0.0006,0.00141,1.01211,6e-05,-0.00078],[1.01466,-0.0028,0.00086,1.00883,7e-05,-0.00056],[1.01584,-0.00182,0.00155,1.01141,6e-05,-0.00072],[1.01715,-0.00158,0.00287,1.01204,-9e-05,-0.00077],[1.01474,-0.00415,-0.00019,1.00977,0.00019,-0.0007],[1.01724,-0.00148,0.00355,1.01057,-0.00011,-0.00063],[1.01776,-0.0014,0.00266,1.01397,4e-05,-0.00099],[1.0172,-0.00246,0.00189,1.01073,0.00012,-0.00063],[1.01793,-0.0044,0.00343,1.01732,6e-05,-0.00109],[1.01936,1e-05,0.00327,1.015,-9e-05,-0.00116],[1.01862,-0.00241,0.00325,1.01415,-5e-05,-0.00094],[1.02061,-0.00124,0.00367,1.01554,-0.00018,-0.00121],[1.01864,-0.0022,0.00313,1.0136,-8e-05,-0.00094],[1.02009,-0.00225,0.00282,1.01531,-4e-05,-0.0011],[1.02331,-0.00126,0.00432,1.01444,-0.0002,-0.00106],[1.02326,-0.00246,0.00301,1.01572,2e-05,-0.00133],[1.02248,-0.00239,0.00361,1.01551,-2e-05,-0.00115],[1.0207,-0.00218,0.00594,1.01441,-0.00026,-0.00099],[1.02336,-0.0022,0.00457,1.01537,-0.00017,-0.00115],[1.02558,-0.00148,0.00487,1.01587,-0.00024,-0.00134],[1.02274,-0.00236,0.00569,1.01459,-6e-05,-0.00107],[1.02499,-0.003,0.00345,1.01571,9e-05,-0.00141],[1.02213,-0.00364,-0.00072,1.01099,8e-05,-0.00085],[1.02033,-0.00223,-0.00371,1.01346,-7e-05,-0.00098],[1.02603,-0.00308,0.00231,1.01432,5e-05,-0.00125],[1.02352,-0.00243,0.00656,1.01366,-0.00025,-0.00125],[1.02779,-0.00151,0.00531,1.01556,-0.00046,-0.00164],[1.02784,-0.00155,0.00532,1.01416,-0.00038,-0.00145],[1.02667,-0.00199,0.00375,1.01256,-0.0002,-0.00143],[1.02779,-0.00162,0.00622,1.01527,-0.00065,-0.00188],[1.02725,-0.00147,0.00462,1.01221,-0.00037,-0.00144],[1.02704,-0.00247,0.00302,1.01411,0.0,-0.00184],[1.02731,-0.00086,0.0051,1.01253,-0.00048,-0.00162],[1.02549,-0.00134,0.00664,1.01028,-0.0004,-0.00151],[1.02792,-0.00136,0.00571,1.01267,-0.00073,-0.00178],[1.02755,-0.00142,0.00434,1.01045,-0.00056,-0.00147],[1.02487,-0.00242,-0.00108,1.00886,-0.00043,-0.00141],[1.02628,-0.00164,0.00242,1.00949,-0.00039,-0.00156],[1.02445,0.00073,0.00717,1.00558,-0.00047,-0.00139],[1.02679,-0.00174,0.00297,1.0073,-0.00048,-0.00138],[1.02047,0.00042,0.00861,1.00269,-0.00062,-0.0014],[1.02513,-0.00161,0.00369,1.00549,-0.00035,-0.00153],[1.02113,-0.00059,0.00179,1.00366,-0.00066,-0.00152],[1.02478,-0.0017,0.00218,1.00427,-0.00024,-0.00151],[1.02139,-0.00015,0.00706,1.00269,-0.00097,-0.00158],[1.01859,-0.0009,-0.00312,1.00218,-0.00071,-0.00137],[1.02025,-0.00055,0.00376,1.00029,-0.0006,-0.00139],[1.01946,-0.00096,0.00349,0.99953,-0.00089,-0.00136],[1.0176,-0.00081,-0.00021,0.99865,-0.00065,-0.00129],[1.01353,0.00204,0.00874,0.99466,-0.0007,-0.00139],[1.01429,0.00068,0.00541,0.99473,-0.0007,-0.0013],[1.01616,-0.0007,0.00214,0.9956,-0.00052,-0.00125],[1.01049,0.00094,0.00759,0.992,-0.00111,-0.00115],[1.01221,-0.0007,0.0001,0.9941,-0.00048,-0.00145],[1.01031,-0.0004,0.00032,0.99236,-0.00087,-0.00109],[1.00889,-4e-05,0.00081,0.99083,-0.0009,-0.001],[1.00747,7e-05,0.00119,0.99006,-0.00086,-0.00106],[1.00636,4e-05,0.00123,0.98918,-0.00084,-0.00109],[1.00486,5e-05,0.00124,0.98728,-0.0009,-0.00092],[1.00308,0.00038,0.00098,0.98714,-0.00091,-0.00098],[1.00195,0.00034,0.00106,0.98629,-0.00092,-0.00095],[1.00081,1e-05,0.00083,0.98568,-0.00087,-0.00104],[0.99904,0.0004,0.00067,0.98458,-0.00097,-0.00087],[0.9977,0.00054,0.00052,0.98391,-0.00095,-0.00084],[0.99642,0.00058,5e-05,0.98337,-0.0009,-0.00085],[0.99514,0.00063,0.00035,0.98251,-0.00096,-0.00078],[0.99405,0.00068,0.0001,0.98227,-0.00093,-0.00078],[0.9929,0.00068,-4e-05,0.98121,-0.00094,-0.00069],[0.992,0.00071,-0.00024,0.98123,-0.0009,-0.00067],[0.99066,0.00081,0.00023,0.98011,-0.00094,-0.00066],[0.99012,0.00077,-0.00056,0.98069,-0.00086,-0.00068],[0.98931,0.00071,-0.00051,0.9807,-0.00087,-0.00069],[0.98906,0.00038,-0.00112,0.98231,-0.00089,-0.00083],[0.98853,0.00118,0.002,0.98062,-0.00092,-0.0006],[0.98796,0.00069,-0.00173,0.98037,-0.00074,-0.00056],[0.98705,0.00069,1e-05,0.97957,-0.0009,-0.00048],[0.98674,0.00069,8e-05,0.97986,-0.0009,-0.00049],[0.98576,0.00074,0.00134,0.98059,-0.00102,-0.00065],[0.98716,0.0012,0.00386,0.97964,-0.00085,-0.00028],[0.98809,0.0003,-0.00399,0.98261,-0.00063,-0.00047],[0.98699,0.00085,-0.00013,0.98,-0.00061,-0.00019],[0.98795,0.00037,-0.00357,0.98304,-0.00064,-0.00044],[0.98731,0.00107,0.0036,0.98227,-0.00078,-0.00035],[0.98635,0.00123,-0.00093,0.98285,-0.00023,-0.00039],[0.986,0.00106,0.00328,0.98142,-0.00104,-0.00017],[0.9881,0.00111,0.00628,0.98177,-0.0009,-6e-05],[0.98809,0.00129,0.00353,0.98338,-0.00059,-0.0002],[0.98813,0.00125,0.00264,0.98456,-0.00058,-0.00019],[0.98997,0.00064,-0.00151,0.988,-0.00033,-0.00026],[0.9889,0.00095,0.00166,0.98472,-0.00049,-6e-05],[0.98971,0.0009,0.0017,0.98623,-0.00042,-0.00012],[0.99027,0.00066,0.00056,0.98677,-0.00042,-7e-05],[0.99169,0.00062,-0.00045,0.98864,-0.00023,-5e-05],[0.9921,0.00085,0.00204,0.98915,-0.00034,-4e-05],[0.99291,0.00062,0.00022,0.98998,-0.0002,-0.0],[0.99347,0.00059,0.00049,0.99101,-0.00021,2e-05],[0.9946,0.0006,0.00061,0.99254,-0.00015,2e-05],[0.99571,0.00047,0.00094,0.99348,-0.00013,7e-05],[0.99655,0.00049,0.00072,0.9951,-0.00013,6e-05],[0.99748,0.00044,0.00019,0.99652,-6e-05,8e-05],[0.99874,0.00041,0.00027,0.99791,-1e-05,0.00014],[0.99965,0.00035,-0.00034,0.99946,9e-05,9e-05],[1,0,0,1,0,0]],"l":2560,"h":1440},"haut":{"dos":"m","n":200,"a":90,"lots":7,"mv":[[1.02539,0.00225,-0.01397,1.03183,-0.00914,0.00321],[1.02346,0.00355,-0.01082,1.02547,-0.00896,0.00309],[1.02664,0.00105,-0.01762,1.0356,-0.009,0.00265],[1.02556,0.00161,-0.01526,1.02986,-0.00901,0.00292],[1.02427,0.00273,-0.01226,1.02684,-0.00901,0.00283],[1.02295,0.00316,-0.01084,1.02387,-0.00893,0.00281],[1.02414,0.0025,-0.01249,1.02529,-0.00907,0.00282],[1.02379,0.00269,-0.01173,1.02397,-0.00906,0.0028],[1.02433,0.00335,-0.01143,1.02636,-0.00907,0.00282],[1.02494,0.00321,-0.01231,1.02757,-0.00904,0.00282],[1.02389,0.00343,-0.01171,1.02617,-0.00895,0.00276],[1.02407,0.00292,-0.0118,1.0257,-0.00902,0.00269],[1.0235,0.00314,-0.0115,1.02538,-0.00898,0.00268],[1.02402,0.00355,-0.0117,1.02659,-0.009,0.00269],[1.02375,0.00321,-0.0115,1.02555,-0.00898,0.00265],[1.0235,0.0028,-0.01196,1.02466,-0.00895,0.00263],[1.02402,0.00256,-0.01218,1.02591,-0.00897,0.00252],[1.02356,0.00299,-0.0119,1.02566,-0.00895,0.00258],[1.02388,0.00291,-0.01183,1.02593,-0.00897,0.00249],[1.0238,0.00269,-0.01203,1.02568,-0.00894,0.00252],[1.02423,0.00266,-0.01243,1.02688,-0.00891,0.00237],[1.0243,0.00262,-0.0125,1.02643,-0.00889,0.00243],[1.02456,0.00295,-0.01237,1.02767,-0.00893,0.00225],[1.02455,0.00259,-0.01273,1.02686,-0.00889,0.00238],[1.02492,0.00281,-0.01214,1.02765,-0.00895,0.00219],[1.02491,0.00281,-0.01282,1.02796,-0.00884,0.00219],[1.02513,0.0026,-0.01272,1.0276,-0.00889,0.00224],[1.02528,0.00267,-0.01253,1.02813,-0.00891,0.00214],[1.02502,0.00233,-0.01323,1.02781,-0.00877,0.00222],[1.02637,0.0029,-0.01162,1.02927,-0.00916,0.00185],[1.02572,0.00288,-0.01249,1.02874,-0.00891,0.00201],[1.0259,0.00292,-0.01216,1.02887,-0.00894,0.00196],[1.02527,0.00202,-0.01367,1.02821,-0.00856,0.0022],[1.02586,0.00257,-0.01316,1.02898,-0.00876,0.00198],[1.02642,0.00256,-0.0127,1.02913,-0.00879,0.00196],[1.02543,0.00187,-0.01407,1.02808,-0.00854,0.00216],[1.02656,0.00245,-0.01289,1.02865,-0.00862,0.00205],[1.02532,0.00247,-0.01433,1.02569,-0.00859,0.00212],[1.0269,0.00247,-0.01296,1.02801,-0.00859,0.00202],[1.02699,0.00242,-0.01255,1.02917,-0.00862,0.00193],[1.02666,0.00311,-0.01249,1.02706,-0.00852,0.0021],[1.02643,0.00317,-0.01206,1.02685,-0.00866,0.00201],[1.02748,0.00374,-0.01105,1.02781,-0.00881,0.00189],[1.02784,0.00392,-0.01076,1.02838,-0.00883,0.00183],[1.02854,0.00407,-0.00976,1.02936,-0.0093,0.00145],[1.02812,0.00396,-0.01046,1.02879,-0.00891,0.00173],[1.02576,0.00246,-0.01469,1.02509,-0.00833,0.0022],[1.02629,0.00392,-0.0096,1.02885,-0.00863,0.00191],[1.02621,0.00324,-0.01341,1.02583,-0.00851,0.00203],[1.028,0.00426,-0.01057,1.02937,-0.00887,0.00156],[1.02664,0.00374,-0.01412,1.02488,-0.00824,0.00221],[1.02698,0.00415,-0.01613,1.02297,-0.00766,0.00269],[1.0274,0.00433,-0.01053,1.02877,-0.00882,0.00161],[1.02609,0.00356,-0.01554,1.02317,-0.00797,0.00251],[1.02664,0.00442,-0.01406,1.02462,-0.00812,0.00236],[1.02665,0.00397,-0.01366,1.02592,-0.00837,0.00206],[1.02747,0.00427,-0.01274,1.02738,-0.00829,0.00211],[1.02655,0.00382,-0.01515,1.02456,-0.0079,0.00256],[1.02962,0.00451,-0.01111,1.02796,-0.00933,0.00176],[1.02761,0.00416,-0.0138,1.02669,-0.00824,0.00208],[1.02954,0.00451,-0.01163,1.03021,-0.00907,0.00085],[1.02674,0.00354,-0.01641,1.02377,-0.00773,0.00278],[1.02931,0.00485,-0.0119,1.0292,-0.00907,0.00137],[1.02967,0.00465,-0.01162,1.03021,-0.00927,0.00103],[1.02927,0.00514,-0.01537,1.02619,-0.00721,0.00306],[1.031,0.00418,-0.01268,1.03082,-0.00872,0.00087],[1.03083,0.00461,-0.01316,1.02925,-0.00848,0.00192],[1.03059,0.00423,-0.01302,1.02984,-0.00876,0.00151],[1.02542,0.00436,-0.01691,1.02824,-0.00805,0.00291],[1.03323,0.00325,-0.01923,1.029,-0.00465,0.00271],[1.03435,0.00461,-0.01003,1.0323,-0.01077,0.00072],[1.03522,0.00439,-0.00994,1.03159,-0.01092,0.00125],[1.03554,0.00433,-0.00998,1.03331,-0.01085,0.00021],[1.03292,0.00498,-0.0143,1.02869,-0.00767,0.00306],[1.03675,0.00479,-0.01016,1.02951,-0.01089,0.00308],[1.02475,0.00107,-0.01257,1.02897,-0.00682,0.00335],[1.03648,0.00418,-0.01109,1.03037,-0.01031,0.00242],[1.03581,0.00383,-0.01163,1.03391,-0.0099,0.0],[1.03719,0.00418,-0.01221,1.0327,-0.00941,0.00083],[1.03514,0.01009,-0.01272,1.02883,-0.0084,0.00248],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.0,0.0,0.0,1.0,0.0,0.0],[1.01901,0.00391,0.00702,1.01306,1e-05,2e-05],[1.01202,0.00282,0.00294,1.01253,0.00018,-0.00037],[1.01156,0.00445,0.00183,1.0088,0.00013,-0.00034],[1.00917,0.00069,0.00078,1.00565,0.00023,-0.00063],[1.01018,3e-05,0.00103,1.00515,0.00014,-0.00051],[1.00992,-0.0015,0.00065,1.00702,0.00021,-0.00089],[1.01256,0.00052,-9e-05,1.00796,0.00026,-0.00097],[1.01186,-0.00082,0.00066,1.0086,0.00022,-0.00135],[1.01254,-0.00129,0.00154,1.00576,0.0001,-0.00085],[1.01317,-0.0005,0.00099,1.01003,0.00012,-0.00127],[1.01542,0.00072,0.00147,1.01083,7e-05,-0.00132],[1.01481,0.00058,-0.00048,1.01739,0.00017,-0.00179],[1.01534,0.00091,0.0019,1.01123,0.00011,-0.00147],[1.01621,-0.00124,0.00173,1.01338,8e-05,-0.0018],[1.0176,-0.00076,0.00195,1.01273,9e-05,-0.0017],[1.01877,-0.00069,0.00103,1.01224,0.00019,-0.00155],[1.02016,-0.00088,0.00216,1.01441,0.0001,-0.00194],[1.02012,-0.00121,0.00214,1.01569,9e-05,-0.00248],[1.01967,-0.00133,0.00265,1.01255,-6e-05,-0.0018],[1.02075,-0.00153,0.00238,1.01382,4e-05,-0.00186],[1.0217,-0.0016,0.0016,1.01496,0.00021,-0.00197],[1.02254,-0.00042,0.0029,1.01752,-1e-05,-0.00281],[1.02213,-0.0016,0.00242,1.01315,6e-05,-0.00164],[1.02354,-0.00012,0.00348,1.01916,-0.00018,-0.00315],[1.0244,-0.00211,0.00294,1.01724,6e-05,-0.00257],[1.02516,-0.00257,0.00303,1.01823,2e-05,-0.00264],[1.0265,-0.00098,0.00324,1.01838,-5e-05,-0.00276],[1.02708,-0.00202,0.00356,1.01906,-5e-05,-0.00308],[1.02861,-0.0013,0.00333,1.02021,-2e-05,-0.00331],[1.02841,-0.00072,0.00463,1.0198,-0.00045,-0.00315],[1.02866,-0.00087,0.00484,1.01973,-0.00049,-0.00305],[1.03084,-0.00328,0.00203,1.0236,0.00036,-0.00411],[1.03238,-0.00186,0.00378,1.02498,-0.00011,-0.00466],[1.03309,-0.00305,0.00175,1.02437,0.00027,-0.00429],[1.03419,-0.00161,0.00369,1.02684,-0.00032,-0.0047],[1.0306,-0.00243,0.00687,1.02399,-0.00033,-0.00381],[1.03186,-0.0007,0.00485,1.02464,-0.00058,-0.004],[1.03502,-0.00044,0.00611,1.03093,-0.00087,-0.00636],[1.03263,-0.0037,0.00784,1.03062,-0.00074,-0.0059],[1.03388,0.00015,0.00673,1.02035,-0.00051,-0.00422],[1.03547,-0.00152,0.00413,1.02085,-0.00029,-0.00453],[1.03634,-0.00078,0.00496,1.02704,-0.00053,-0.00587],[1.03262,0.00232,0.00887,1.01785,-0.00054,-0.00474],[1.03561,-0.00014,0.00698,1.01815,-0.00056,-0.00458],[1.03411,0.00122,0.00994,1.01956,-0.00088,-0.00518],[1.03396,0.00016,0.0054,1.01651,-0.0007,-0.00453],[1.03352,0.00193,0.01087,1.01748,-0.00096,-0.00514],[1.0348,0.00059,0.00824,1.01674,-0.0006,-0.00502],[1.03648,0.00147,0.00832,1.01825,-0.00041,-0.00535],[1.03167,0.0024,0.01679,1.01586,-0.00234,-0.0055],[1.03374,0.00253,0.00935,1.01259,-0.00036,-0.00494],[1.02592,0.00396,0.01323,1.00902,-0.00042,-0.00513],[1.02835,0.00078,0.00702,1.00973,-0.00101,-0.0051],[1.02521,0.00324,0.01418,1.01045,-0.00095,-0.00582],[1.02639,0.00396,0.01397,1.00798,-0.00086,-0.00521],[1.0249,0.00349,0.01445,1.00803,-0.00131,-0.00571],[1.03035,0.00355,0.00846,1.00553,0.0,-0.00492],[1.02147,0.00577,0.01446,0.99973,-0.00066,-0.00546],[1.02558,0.00175,0.00864,1.00342,-0.00077,-0.00543],[1.01574,0.00383,0.01571,0.99987,-0.00056,-0.00528],[1.02164,0.00165,0.01132,1.00346,-0.00116,-0.00581],[1.01466,0.00401,0.01412,0.99663,-0.00098,-0.00514],[1.01851,0.00213,0.01014,0.99909,-0.00127,-0.00532],[1.01793,0.001,0.00449,0.99741,-0.00109,-0.00513],[1.01147,0.0036,0.01057,0.99159,-0.00143,-0.00499],[1.01132,0.00278,0.00806,0.99149,-0.00168,-0.00499],[1.01147,-0.00049,0.00611,0.99541,-0.00178,-0.00479],[1.00876,0.00201,0.00591,0.9893,-0.00191,-0.00476],[1.00788,0.00097,0.00619,0.9917,-0.00221,-0.00472],[1.0052,0.00142,0.00494,0.98923,-0.00209,-0.00461],[1.00398,0.00082,0.00414,0.98936,-0.00205,-0.00461],[1.00166,0.00176,0.00399,0.98715,-0.00213,-0.00449],[1.00019,0.00188,0.00284,0.98547,-0.00216,-0.0043],[0.99866,0.00232,0.00195,0.98458,-0.00226,-0.00422],[0.99712,0.00132,0.00238,0.98323,-0.00238,-0.00413],[0.99554,0.00184,0.00166,0.98211,-0.00231,-0.0041],[0.99429,0.00186,0.00127,0.98065,-0.00233,-0.00393],[0.99257,0.00176,0.00075,0.97922,-0.00238,-0.00388],[0.99152,0.00214,0.00079,0.97826,-0.00243,-0.00381],[0.99036,0.00186,-0.00021,0.97673,-0.00222,-0.0035],[0.99085,0.0018,-0.00022,0.98097,-0.00229,-0.00347],[0.98976,0.00326,-0.0007,0.9761,-0.00223,-0.00355],[0.98927,0.00244,6e-05,0.97849,-0.00236,-0.00363],[0.98952,0.00221,-0.00094,0.97945,-0.00213,-0.00306],[0.9899,0.00275,0.00126,0.97725,-0.00175,-0.00298],[0.99126,0.00603,-0.00378,0.97419,-0.00229,-0.00344],[0.98794,0.00307,-0.00074,0.97634,-0.00185,-0.00255],[0.99024,0.00447,-0.00353,0.97536,-0.00192,-0.0028],[0.98796,0.00028,-0.00285,0.9768,-0.00157,-0.00245],[0.99138,0.00149,-0.00307,0.9851,-0.00159,-0.00207],[0.991,0.00127,-0.00266,0.98524,-0.0014,-0.00196],[0.9917,0.00205,-0.00325,0.98236,-0.00119,-0.00176],[0.99038,0.00256,-0.00159,0.98172,-0.00111,-0.00186],[0.99219,0.00255,-0.00082,0.983,-0.00104,-0.00173],[0.99218,0.00242,-0.00173,0.98353,-0.00088,-0.00142],[0.99377,0.00284,-0.00163,0.98526,-0.00075,-0.00125],[0.99429,0.00162,-0.00122,0.98735,-0.00073,-0.00107],[0.9953,0.0016,-0.00094,0.98935,-0.00048,-0.00075],[0.99601,0.00112,-0.00065,0.99156,-0.00044,-0.00054],[0.99717,0.0011,-0.00062,0.9937,-0.00022,-0.00028],[0.99862,0.00078,-0.00032,0.99614,-0.0001,-0.00013],[0.99981,0.00044,-0.00022,0.99859,5e-05,0.00011],[1,0,0,1,0,0]],"l":1080,"h":1920}};
+const toile=$('toile'),x=toile.getContext('2d',{alpha:false}),zone=document.querySelector('.descente'),etapes=[...document.querySelectorAll('.etape')],indice=document.querySelector('.indice');
+const GOP=8, mobile=matchMedia('(pointer:coarse)').matches, RESERVE=mobile?3:5;
+let S,apercu=[],film=[],net=new Map(),cible=0,cours=-1,avant=0,sens=1,tour=0,deco=null,occupe=false,peutFilm=false,sale=true;
+const octets=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+self.descente=o=>{
+  if(!S||o.s!==S.dos)return; const t=tour;
+  if(o.img)for(const [i,b] of Object.entries(o.img)){const m=new Image();m.onload=()=>m.decode().catch(()=>{}).then(()=>{if(t===tour){apercu[i]=m;sale=true;reveil()}});m.src=URL.createObjectURL(new Blob([octets(b)],{type:'image/webp'}))}
+  if(o.film)for(const g of o.film)film[g.g]=g;
+  remplir();
+};
+async function charger(){
+  const s=innerWidth/innerHeight<.85?SUITES.haut:SUITES.large; if(s===S)return;
+  S=s; const t=++tour; apercu=[];film=[];for(const b of net.values())b.close();net.clear();occupe=false;try{deco?.close()}catch{}deco=null;
+  const cfg={codec:'avc1.640033',codedWidth:s.l,codedHeight:s.h,optimizeForLatency:true};
+  try{peutFilm=!calme&&'VideoDecoder' in self&&(await VideoDecoder.isConfigSupported(cfg)).supported}catch{peutFilm=false}
+  if(t!==tour)return; if(peutFilm)ouvrir(cfg,t);
+  const fin=calme?1:peutFilm?s.lots:2;
+  const suite=k=>{if(t!==tour||k>=fin)return;const j=document.createElement('script');j.src=`3d/${s.dos}${String(k).padStart(2,'0')}.js`;j.onload=j.onerror=()=>{j.remove();suite(k+1)};document.body.append(j)};
+  suite(0);
+}
+function ouvrir(cfg,t){
+  deco=new VideoDecoder({output:f=>{const i=f.timestamp/1e4,L=Math.min(toile.width,f.displayWidth);
+      createImageBitmap(f,{resizeWidth:L,resizeHeight:Math.round(L*f.displayHeight/f.displayWidth),resizeQuality:'high'}).then(b=>{f.close();if(t!==tour){b.close();return}net.get(i)?.close();net.set(i,b);if(Math.abs(i-pos())<2){sale=true;reveil()}},()=>f.close())},
+    error:()=>{deco=null;if(t===tour)setTimeout(()=>{if(t===tour){occupe=false;ouvrir(cfg,t);remplir()}},200)}});
+  deco.configure(cfg);
+}
+const pos=()=>Math.min(1,Math.max(0,cours)/.95)*(S.n-1);
+const complet=g=>{for(let i=g*GOP;i<Math.min(S.n,g*GOP+GOP);i++)if(!net.has(i))return false;return true};
+async function remplir(){
+  if(!deco||occupe)return; const c=Math.floor(pos()/GOP),nb=Math.ceil(S.n/GOP),vise=Math.floor(Math.min(1,cible/.95)*(S.n-1)/GOP),ordre=[c,c+sens,c-sens,c+2*sens,vise,c+3*sens];
+  const voulus=[...new Set(ordre)].filter(g=>g>=0&&g<nb).slice(0,RESERVE);
+  for(const [i,b] of net)if(!voulus.includes(Math.floor(i/GOP))){b.close();net.delete(i)}
+  const g=voulus.find(g=>film[g]&&!complet(g)); if(g===undefined)return;
+  occupe=true; const t=tour,L=film[g]; L.o||=octets(L.d); L.d=null;
+  try{let p=0;L.t.forEach((n,k)=>{deco.decode(new EncodedVideoChunk({type:k?'delta':'key',timestamp:(g*GOP+k)*1e4,duration:1e4,data:L.o.subarray(p,p+n)}));p+=n});await deco.flush()}catch{}
+  if(t!==tour)return; await new Promise(r=>setTimeout(r)); occupe=false; remplir();
+}
+function taille(){const r=Math.min(devicePixelRatio||1,2),L=Math.min(S&&S.l<S.h?1080:2560,toile.clientWidth*r);toile.width=Math.round(L);toile.height=Math.round(L*toile.clientHeight/toile.clientWidth);x.imageSmoothingQuality='high';sale=true}
+/* S.mv[i] : deplacement affine mesure entre l'image i et la suivante ; on en applique une fraction */
+function pose(m,A,f,alpha,inv){
+  const W=toile.width,H=toile.height,w0=m.width||m.naturalWidth,h0=m.height||m.naturalHeight,e=Math.max(W/w0,H/h0)*1.014,L=w0*e;
+  let [a,b,c,d,u,v]=A||[1,0,0,1,0,0];
+  if(inv){const t=a*d-b*c;[a,b,c,d,u,v]=[d/t,-b/t,-c/t,a/t,(c*v-d*u)/t,(b*u-a*v)/t]}
+  x.setTransform(1+(a-1)*f,b*f,c*f,1+(d-1)*f,W/2+u*f*L,H/2+v*f*L);
+  x.globalAlpha=alpha;x.drawImage(m,-L/2,-h0*e/2,L,h0*e);
+}
+function dessin(p){
+  const a=Math.floor(p+1e-4),b=Math.min(S.n-1,a+1),f=Math.max(0,p-a),na=net.get(a),nb=net.get(b),A=S.mv[a];
+  if(na){pose(na,A,f,1);if(nb&&f>.01)pose(nb,A,1-f,f,true)}
+  else if(nb)pose(nb,A,1-f,1,true);
+  else for(let d=0;d<S.n;d++){const m=apercu[a-d]||apercu[b+d];if(m){pose(m,null,0,1);break}}
+  x.globalAlpha=1;
+}
+const doux=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+let altVue='';const scene=document.querySelector('.scene');
+function textes(p){
+  let vmax=0;for(const e of etapes){const a=+e.dataset.de,b=+e.dataset.a,o=doux(a,a+.06,p)*(1-doux(b-.06,b,p));e.style.opacity=o;e.classList.toggle('on',o>.02);vmax=Math.max(vmax,o)}
+  scene.style.setProperty('--v',vmax.toFixed(3));
+  indice.style.opacity=1-doux(.01,.06,p);
+  const alt=Math.exp(Math.log(47000)*(1-p)+Math.log(2632)*p),q=alt>1e4?500:alt>4e3?100:alt>2700?10:1,s=(p<.002?47000:p>.94?2632:Math.round(alt/q)*q).toLocaleString('fr-FR')+' m';
+  if(s!==altVue)$('alti').textContent=altVue=s;
+}
+let anime=0;
+function tic(t){
+  anime=0; if(!S)return; const dt=Math.min(50,t-avant||16);avant=t; if(cours<0)cours=cible;
+  const but=Math.min(1,Math.round(Math.min(1,cible/.95)*(S.n-1))/(S.n-1)*.95)+(cible>.95?cible-.95:0),v=but-cours; if(v)sens=v>0?1:-1;
+  cours+=v*(1-Math.exp(-dt/110)); if(Math.abs(but-cours)<2e-5)cours=but;
+  dessin(pos()); textes(cours); sale=false; remplir(); if(cours!==but)reveil();
+}
+function reveil(){if(!anime&&!calme)anime=requestAnimationFrame(tic);else if(calme&&apercu[0])dessin(0)}
+function defile(){const r=zone.getBoundingClientRect();cible=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const d=$('devis').getBoundingClientRect();$('flot').classList.toggle('on',r.bottom<innerHeight*.3&&!(d.top<innerHeight*.7&&d.bottom>0));if(r.bottom>-innerHeight)reveil()}
+addEventListener('scroll',defile,{passive:true});
+let lw=0;addEventListener('resize',()=>{charger();if(innerWidth!==lw||innerWidth>700){lw=innerWidth;taille()}defile();reveil()});
+charger();taille();defile();
+
+/* ---- la lave : la croute glisse plus lentement que la page, le front incandescent descend apres le volcan ---- */
+{const D=$('decor'),desc=document.querySelector('.descente');let raf=0;
+ const maj=()=>{raf=0;const h=innerHeight,per=Math.max(innerWidth,900)*3,fin=desc.getBoundingClientRect().bottom;
+  D.style.setProperty('--per',per+'px');D.style.setProperty('--cy',(-((scrollY*.45)%per)).toFixed(1)+'px');
+  const q=calme?1:Math.min(1,Math.max(0,(h-fin)/(h*2.4)));D.style.setProperty('--f',(q>=1?h+10:q*h*1.12-h*.06).toFixed(1)+'px')};
+ const t=()=>{if(!raf)raf=requestAnimationFrame(maj)};addEventListener('scroll',t,{passive:true});addEventListener('resize',t);maj();
+ /* boucles de lave rendues dans Blender : chargees a l'approche, en lecture seulement quand on les voit */
+ document.querySelectorAll('video.lave').forEach(v=>{if(calme)return;
+  new IntersectionObserver(es=>{const vu=es[es.length-1].isIntersecting;if(vu){if(!v.src)v.src=media(v.dataset.src);v.play().catch(()=>{})}else v.pause()},{rootMargin:'200px 0px'}).observe(v)});
+}
+/* ---- la coulee : une riviere de lave (WebGL) qui sort du volcan et descend la page avec le defilement ----
+   Le trajet est calcule d'apres la mise en page reelle : il contourne les textes, passe derriere les blocs opaques,
+   et la ou il n'a pas d'autre passage, le texte recoit une dalle de basalte opaque. */
+{const C=$('lave'),DAL=$('dalles'),gl=C.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});
+if(gl){
+ const VS=`attribute vec2 a_p;attribute vec3 a_d;uniform vec3 u_v;varying float v_u,v_s,v_w;
+ void main(){v_u=a_d.x;v_s=a_d.y;v_w=a_d.z;gl_Position=vec4(a_p.x/u_v.x*2.-1.,1.-(a_p.y-u_v.z)/u_v.y*2.,0.,1.);}`;
+ const FS=`precision highp float;varying float v_u,v_s,v_w;uniform float u_head,u_t,u_cool;
+ vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}
+ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i).x,h2(i+vec2(1,0)).x,f.x),mix(h2(i+vec2(0,1)).x,h2(i+vec2(1,1)).x,f.x),f.y);}
+ float fbm(vec2 p){return .5*vn(p)+.3*vn(p*2.1+7.)+.2*vn(p*4.3+13.);}
+ vec2 wor(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));float d=length(g+h2(i+g)-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return vec2(a,b);}
+ void main(){
+  float d=u_head-v_s,au=abs(v_u),R=v_w*1.7;
+  float cap=d<=0.?0.:(d<R?sqrt(1.-(1.-d/R)*(1.-d/R)):1.);
+  float wm=cap*(.80+.36*(fbm(vec2(v_s*.009,v_u*.8+3.))-.5)+.12*(vn(vec2(v_s*.045,sign(v_u)*5.))-.5));
+  float T=exp(-max(d,0.)/u_cool);
+  float gd=d>0.?au-wm:length(vec2(au,-d/v_w));
+  float dans=d>0.?smoothstep(wm,wm-.07,au):0.;
+  vec3 halo=vec3(1.,.30,.045)*exp(-max(gd,0.)*2.6)*(.05+.95*T)*.5;
+  float ombre=.55*exp(-max(gd,0.)*3.4);
+  /* croute : plaques qui glissent lentement, fissures ou le magma affleure */
+  vec2 p=vec2(v_u*v_w,(v_s-u_t*5.)*.5)/(v_w*.62);p+=(vec2(fbm(p*.9),fbm(p*.9+31.))-.5)*1.5;
+  vec2 F=wor(p);float e=F.y-F.x;
+  float fis=1.-smoothstep(0.,mix(.045,.5,T),e);fis*=.35+.65*smoothstep(.25,.6,fbm(p*.35+5.));
+  /* lave vive : coule vite vers la tete, des radeaux de croute derivent dessus */
+  vec2 q=vec2(v_u*1.5,(v_s-u_t*64.)/(v_w*1.1));
+  float vive=.74+.6*(fbm(q+fbm(q*1.7)*.8)-.5)-.5*smoothstep(.58,.72,vn(q*vec2(1.4,1.)+11.));
+  float k=smoothstep(.12,.85,T);
+  float ch=mix(fis*(.30+.5*T),vive,k)+fis*T*.25;
+  ch*=1.-.34*au*au/(wm*wm+.001);ch=clamp(ch,0.,1.25);
+  float bombe=sqrt(max(0.,1.-au*au/(wm*wm+.001)));
+  float lum=.42+.58*clamp(bombe*.9-v_u*.28+.1,0.,1.);
+  vec3 roche=vec3(.125,.098,.086)*(.45+1.1*fbm(p*3.1))*(.62+.55*smoothstep(0.,.45,e))*lum;
+  vec3 feu=vec3(1.55*smoothstep(0.,.55,ch),.92*smoothstep(.28,1.,ch),.42*smoothstep(.82,1.25,ch));
+  vec3 corps=roche*(1.-min(1.,ch*1.3))+feu;
+  gl_FragColor=vec4(corps*dans+halo*(1.-dans),dans+(1.-dans)*ombre);
+ }`;
+ const VP=`attribute vec3 a_q;uniform vec3 u_v;uniform float u_r;varying float v_a;void main(){v_a=a_q.z;gl_Position=vec4(a_q.x/u_v.x*2.-1.,1.-(a_q.y-u_v.z)/u_v.y*2.,0.,1.);gl_PointSize=u_r*(1.5+3.5*a_q.z);}`;
+ const FP=`precision mediump float;varying float v_a;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.1,r)*v_a;gl_FragColor=vec4(vec3(1.,.55+.3*v_a,.15)*a,0.);}`;
+ const prog=(v,f)=>{const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.linkProgram(p);return p};
+ const P1=prog(VS,FS),P2=prog(VP,FP),buf=gl.createBuffer(),bq=gl.createBuffer();
+ const U=n=>gl.getUniformLocation(P1,n),U2=n=>gl.getUniformLocation(P2,n);
+ let W=0,H=0,dpr=1,nv=0,PTS=[],sFin=0,yDeb=0,yFin=0,tete=0,but=0,avant=0,roule=0,cle='',HW=60,mobile=false;
+ const NB=44,brs=Array.from({length:NB},()=>({v:0})),bdat=new Float32Array(NB*3);
+ const page=e=>{const r=e.getBoundingClientRect();return {x0:r.left,x1:r.right,y0:r.top+scrollY,y1:r.bottom+scrollY}};
+ /* etendue reelle des textes d'un bloc (et de ses boutons, images, champs) */
+ function serre(el){let a=null;const u=r=>{if(r.width<2||r.height<2)return;a=a?{x0:Math.min(a.x0,r.left),x1:Math.max(a.x1,r.right),y0:Math.min(a.y0,r.top),y1:Math.max(a.y1,r.bottom)}:{x0:r.left,x1:r.right,y0:r.top,y1:r.bottom}};
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),rg=document.createRange();for(let n;n=w.nextNode();){if(!n.textContent.trim())continue;rg.selectNodeContents(n);for(const r of rg.getClientRects())u(r)}
+  el.querySelectorAll('.btn,button,img,input').forEach(b=>u(b.getBoundingClientRect()));
+  return a&&{x0:a.x0,x1:a.x1,y0:a.y0+scrollY,y1:a.y1+scrollY}}
+ function tracer(){
+  W=innerWidth;H=innerHeight;mobile=W<700;HW=mobile?34:Math.min(84,Math.max(52,W*.052));
+  const large=W>1020,q=s=>[...document.querySelectorAll(s)];
+  yDeb=page($('maison')).y0-30;yFin=page($('devis')).y0-24;
+  const textes=q('.arrivee h2,.arrivee .cadre>div,.evt .tete h2,.evt .tete p,.carte .texte,.carte .bas,.pourqui .cadre>h2,.pourqui .cadre>p,.table .tete h2,.table .tete p,.table .suite'+(large?'':',.tournee')).map(e=>({r:e.matches('.tournee')?page(e):serre(e),c:9})).filter(o=>o.r);
+  textes.push({r:page($('var')),c:70,carte:1});
+  const caches=q('.ecran,.occasions,.rail'+(large?',.tournee':'')).map(e=>page(e));
+  /* grille de couts, puis plus court chemin de haut en bas */
+  const dy=20,NX=Math.max(40,Math.round(W/18)),NY=Math.ceil((yFin-yDeb)/dy)+1,cout=new Float32Array(NX*NY),m=HW*1.15+16,xs=j=>j/(NX-1)*W;
+  for(let i=0;i<NY;i++){const y=yDeb+i*dy,xc=W*(.5+.33*Math.sin((y-yDeb)/(H*.95)+(mobile?2.2:.9)));
+   for(let j=0;j<NX;j++){const x=xs(j);let c=.9*((x-xc)/W)**2*4;
+    if(x<HW*.7||x>W-HW*.7)c+=5;
+    for(const b of caches)if(x>b.x0+HW&&x<b.x1-HW&&y>b.y0+HW*.6&&y<b.y1-HW*.6){c+=.55;break}
+    for(const o of textes){const r=o.r;if(x>r.x0-m&&x<r.x1+m&&y>r.y0-m&&y<r.y1+m)c=Math.max(c,o.c)}
+    cout[i*NX+j]=c}}
+  const K=Math.max(1,Math.round(2.4*dy/(W/(NX-1)))),best=new Float32Array(NX*NY).fill(1e9),prev=new Int16Array(NX*NY),j0=Math.round((mobile?.84:.70)*(NX-1));
+  best[j0]=0;
+  for(let i=1;i<NY;i++)for(let j=0;j<NX;j++){let b=1e9,bj=j;for(let k=Math.max(0,j-K);k<=Math.min(NX-1,j+K);k++){const v=best[(i-1)*NX+k]+.42*((xs(j)-xs(k))/dy)**2;if(v<b){b=v;bj=k}}best[i*NX+j]=b+cout[i*NX+j];prev[i*NX+j]=bj}
+  let j=0,bm=1e9;for(let k=0;k<NX;k++)if(best[(NY-1)*NX+k]<bm){bm=best[(NY-1)*NX+k];j=k}
+  let X=new Float32Array(NY);for(let i=NY-1;i>=0;i--){X[i]=xs(j);j=prev[i*NX+j]}
+  for(let pass=0;pass<4;pass++){const Y=X.slice(),r=6;for(let i=0;i<NY;i++){let s=0,n=0;for(let k=-r;k<=r;k++){const t=Math.min(NY-1,Math.max(0,i+k));s+=X[t];n++}Y[i]=s/n}X=Y}
+  /* ruban : positions, abscisse curviligne, largeur (plus large quand la coulee ralentit en travers, et en fin de course) */
+  PTS=[];let s=0;for(let i=0;i<NY;i++){const y=yDeb+i*dy,a=X[Math.max(0,i-1)],b=X[Math.min(NY-1,i+1)],tx=(b-a)/(2*dy),l=Math.hypot(tx,1);
+   if(i)s+=Math.hypot(X[i]-X[i-1],dy);
+   const fin=Math.min(1,Math.max(0,(y-(yFin-260))/220));PTS.push({x:X[i],y,s,nx:1/l,ny:-tx/l,w:HW*(.86+.5*Math.min(1,Math.abs(tx)/1.6)+.9*fin*fin)})}
+  sFin=s;const E=1.8,dat=new Float32Array(PTS.length*2*5);
+  PTS.forEach((p,i)=>{for(const g of [-1,1])dat.set([p.x+p.nx*g*p.w*E,p.y+p.ny*g*p.w*E,g*E,p.s,p.w],(i*2+(g>0?1:0))*5)});
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,dat,gl.STATIC_DRAW);nv=PTS.length*2;
+  /* dalles : seulement sous les textes que la coulee n'a pas pu eviter */
+  DAL.textContent='';
+  for(const o of textes){const r=o.r,g=14;let touche=false;for(const p of PTS){const dx=Math.max(r.x0-p.x,0,p.x-r.x1),dyy=Math.max(r.y0-p.y,0,p.y-r.y1);if(Math.hypot(dx,dyy)<p.w*1.05+10){touche=true;break}}
+   if(touche){const d=document.createElement('i');d.style.cssText=`left:${r.x0-g}px;top:${r.y0-g}px;width:${r.x1-r.x0+2*g}px;height:${r.y1-r.y0+2*g}px`;if(o.carte)d.className='rond';DAL.append(d)}}
+  DAL.style.height=document.documentElement.scrollHeight+'px';
+ }
+ const enS=y=>{if(!PTS.length||y<=PTS[0].y)return -1;const i=Math.min(PTS.length-2,Math.floor((y-yDeb)/20)),a=PTS[i],b=PTS[i+1];return a.s+(b.s-a.s)*Math.min(1,(y-a.y)/20)};
+ const enP=s=>{let i=0;while(i<PTS.length-2&&PTS[i+1].s<s)i++;const a=PTS[i],b=PTS[i+1],f=Math.min(1,Math.max(0,(s-a.s)/(b.s-a.s||1)));return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,w:a.w}};
+ function taille(){dpr=Math.min(devicePixelRatio||1,1.5);C.width=Math.round(innerWidth*dpr);C.height=Math.round(innerHeight*dpr);gl.viewport(0,0,C.width,C.height)}
+ function peindre(t){
+  roule=0;const dt=Math.min(60,t-avant||16);avant=t;
+  but=calme?sFin:Math.min(sFin,enS(scrollY+innerHeight*.74));
+  if(self.__lave!=null){tete=but}else tete+=(but-tete)*(1-Math.exp(-dt/170));
+  const tps=calme?0:(self.__lave!=null?self.__lave:t/1000),visible=PTS.length&&scrollY+innerHeight>yDeb-200&&scrollY<yFin+200&&tete>-80;
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  if(visible){
+   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(P1);gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+   const a=gl.getAttribLocation(P1,'a_p'),b=gl.getAttribLocation(P1,'a_d');gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(b);gl.vertexAttribPointer(a,2,gl.FLOAT,false,20,0);gl.vertexAttribPointer(b,3,gl.FLOAT,false,20,8);
+   gl.uniform3f(U('u_v'),innerWidth,innerHeight,scrollY);gl.uniform1f(U('u_head'),tete);gl.uniform1f(U('u_t'),tps%4000);gl.uniform1f(U('u_cool'),mobile?230:330);
+   gl.drawArrays(gl.TRIANGLE_STRIP,0,nv);
+   if(!calme&&tete>0&&tete<sFin-40){ /* braises qui se detachent de la tete */
+    const h=enP(tete);let k=0;
+    for(const p of brs){if(p.v<=0&&Math.random()<.10){p.x=h.x+(Math.random()-.5)*h.w*1.3;p.y=h.y-Math.random()*h.w;p.vx=(Math.random()-.5)*46;p.vy=-30-Math.random()*70;p.v=1}
+     if(p.v>0){p.v-=dt/1500;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;p.vy+=38*dt/1000;bdat.set([p.x,p.y,Math.max(0,p.v)],k*3);k++}}
+    if(k){gl.useProgram(P2);gl.bindBuffer(gl.ARRAY_BUFFER,bq);gl.bufferData(gl.ARRAY_BUFFER,bdat.subarray(0,k*3),gl.DYNAMIC_DRAW);const c=gl.getAttribLocation(P2,'a_q');gl.enableVertexAttribArray(c);gl.vertexAttribPointer(c,3,gl.FLOAT,false,12,0);
+     gl.uniform3f(U2('u_v'),innerWidth,innerHeight,scrollY);gl.uniform1f(U2('u_r'),dpr*(mobile?1.4:2));gl.drawArrays(gl.POINTS,0,k)}
+   }
+  }
+  if(!calme&&!document.hidden&&(visible||Math.abs(but-tete)>1))reveil();
+ }
+ const reveil=()=>{if(!roule)roule=requestAnimationFrame(peindre)};
+ let att=0;const refaire=()=>{clearTimeout(att);att=setTimeout(()=>{const k=innerWidth+'/'+document.documentElement.scrollHeight;if(k===cle)return;cle=k;taille();tracer();reveil()},160)};
+ taille();tracer();cle=innerWidth+'/'+document.documentElement.scrollHeight;tete=Math.min(sFin,enS(scrollY+innerHeight*.74));reveil();
+ addEventListener('scroll',reveil,{passive:true});addEventListener('resize',refaire);addEventListener('load',refaire);document.fonts?.ready.then(refaire);
+ new ResizeObserver(refaire).observe(document.body);document.addEventListener('visibilitychange',reveil);
+ self.coulee={refaire:()=>{cle='';refaire()},etat:()=>({n:PTS.length,sFin,tete,but,dalles:DAL.children.length,hw:HW})};
+}}
+}
+</script>
+</body>
+</html>
